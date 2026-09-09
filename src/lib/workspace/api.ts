@@ -178,6 +178,23 @@ export async function setSheetPublished(sheetId: string, published: boolean) {
   if (error) throw error;
 }
 
+/** Save bookkeeper edits to a sheet (renames, period, and the full grid). */
+export async function updateSheet(
+  sheetId: string,
+  patch: {
+    name?: string;
+    period?: string | null;
+    data?: { columns: string[]; rows: Record<string, unknown>[]; notes?: string | null };
+  },
+) {
+  const { error } = await supabase
+    .from("financial_sheets")
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    .update(patch as any)
+    .eq("id", sheetId);
+  if (error) throw error;
+}
+
 export async function deleteSheet(sheetId: string) {
   const { error } = await supabase.from("financial_sheets").delete().eq("id", sheetId);
   if (error) throw error;
