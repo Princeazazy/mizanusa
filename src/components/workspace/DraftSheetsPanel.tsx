@@ -21,12 +21,6 @@ const TYPE_LABEL: Record<string, string> = {
   custom: "Custom",
 };
 
-const cell = (value: unknown) => {
-  if (value === null || value === undefined) return "";
-  if (typeof value === "number") return value.toLocaleString("en-US", { maximumFractionDigits: 2 });
-  if (typeof value === "object") return JSON.stringify(value);
-  return String(value);
-};
 
 export const DraftSheetsPanel = ({ sheets, onChanged }: Props) => {
   const [open, setOpen] = useState<string | null>(null);
