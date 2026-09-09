@@ -17,6 +17,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
 import {
   MAX_ATTACHMENT_BYTES,
+  createBlankSheet,
   createThread,
   deleteThread,
   fetchMessages,
@@ -444,7 +445,25 @@ const WorkspacePage = () => {
 
               {/* Drafts / publishing */}
               <aside className="glass-panel rounded-2xl p-4">
-                <h2 className="mb-3 text-[13px] font-semibold">Generated tabs — {client.name}</h2>
+                <div className="mb-3 flex items-center justify-between gap-2">
+                  <h2 className="text-[13px] font-semibold">Generated tabs — {client.name}</h2>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    className="h-8 text-[12px]"
+                    onClick={async () => {
+                      try {
+                        await createBlankSheet(clientId, activeThread?.period ?? null);
+                        await loadSheets();
+                        toast.success("Blank sheet added — open it to type your numbers.");
+                      } catch (e) {
+                        toast.error(e instanceof Error ? e.message : "Could not create a sheet");
+                      }
+                    }}
+                  >
+                    <Plus className="mr-1 h-3.5 w-3.5" aria-hidden="true" /> Blank sheet
+                  </Button>
+                </div>
                 <DraftSheetsPanel sheets={sheets} onChanged={loadSheets} />
               </aside>
             </div>
