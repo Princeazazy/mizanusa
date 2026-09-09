@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { deleteSheet, setSheetPublished, type WorkspaceSheet } from "@/lib/workspace/api";
+import { SheetEditor } from "@/components/workspace/SheetEditor";
 
 interface Props {
   sheets: WorkspaceSheet[];
@@ -20,12 +21,6 @@ const TYPE_LABEL: Record<string, string> = {
   custom: "Custom",
 };
 
-const cell = (value: unknown) => {
-  if (value === null || value === undefined) return "";
-  if (typeof value === "number") return value.toLocaleString("en-US", { maximumFractionDigits: 2 });
-  if (typeof value === "object") return JSON.stringify(value);
-  return String(value);
-};
 
 export const DraftSheetsPanel = ({ sheets, onChanged }: Props) => {
   const [open, setOpen] = useState<string | null>(null);
@@ -61,7 +56,6 @@ export const DraftSheetsPanel = ({ sheets, onChanged }: Props) => {
   };
 
   const Row = ({ sheet }: { sheet: WorkspaceSheet }) => {
-    const columns = sheet.data?.columns ?? [];
     const rows = sheet.data?.rows ?? [];
     const isOpen = open === sheet.id;
 
@@ -120,34 +114,8 @@ export const DraftSheetsPanel = ({ sheets, onChanged }: Props) => {
 
 
         {isOpen && (
-          <div className="max-h-[360px] overflow-auto border-t border-white/10 px-3 py-2">
-            {rows.length === 0 ? (
-              <p className="py-4 text-center text-[12px] text-muted-foreground">This sheet has no rows yet.</p>
-            ) : (
-              <table className="w-full border-collapse text-[11.5px]">
-                <thead>
-                  <tr>
-                    {columns.map((c) => (
-                      <th key={c} className="sticky top-0 bg-background/95 px-2 py-1.5 text-left font-semibold uppercase tracking-wide text-muted-foreground">
-                        {c}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {rows.slice(0, 400).map((row, i) => (
-                    <tr key={i} className="border-t border-white/5">
-                      {columns.map((c) => (
-                        <td key={c} className="px-2 py-1.5 tabular-nums">
-                          {cell(row[c])}
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            )}
-            {sheet.data?.notes && <p className="mt-3 text-[11.5px] text-muted-foreground">{sheet.data.notes}</p>}
+          <div className="border-t border-white/10 px-3 py-3">
+            <SheetEditor sheet={sheet} onSaved={onChanged} />
           </div>
         )}
       </div>
