@@ -56,7 +56,6 @@ export const DraftSheetsPanel = ({ sheets, onChanged }: Props) => {
   };
 
   const Row = ({ sheet }: { sheet: WorkspaceSheet }) => {
-    const columns = sheet.data?.columns ?? [];
     const rows = sheet.data?.rows ?? [];
     const isOpen = open === sheet.id;
 
