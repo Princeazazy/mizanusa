@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { deleteSheet, setSheetPublished, type WorkspaceSheet } from "@/lib/workspace/api";
+import { SheetEditor } from "@/components/workspace/SheetEditor";
 
 interface Props {
   sheets: WorkspaceSheet[];
