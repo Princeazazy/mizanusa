@@ -126,11 +126,13 @@ const MarketingHome = () => (
     <div className="handoff-sheet">
     {/* ============================= Pillars ============================= */}
     <Section
+      id="evidence-standard"
+      className="evidence-section py-16 sm:py-16"
       eyebrow="The standard"
       title="Bookkeeping held to an accountant’s evidence standard."
       lede="Most small-business books fall apart under review because the numbers were never tied to anything. We work the other way round: the documents come first."
     >
-      <div className="mt-14 grid grid-cols-1 items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+      <div className="mt-12 grid grid-cols-1 items-center gap-12 lg:grid-cols-[0.78fr_1.22fr] lg:gap-10">
         <motion.ul
           variants={listParent}
           initial="hidden"

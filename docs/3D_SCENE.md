@@ -41,7 +41,7 @@ Marketing-only CSS removes the shared poster's halo and SVG filter, and places i
 Cursor: mouse only. `px/py` drive camera parallax and the beam dip; drag rotates (yaw). Touch never captures scroll (`touch-action: pan-y`).
 
 ## Evidence documents — `EvidenceDocs.tsx`
-CSS 3D + framer-motion. Three panels fan out from a stack (`DOCS` array: `x` position %, `rot` rotateY°), SVG trace lines draw to one ledger entry. Stage tilt follows the cursor, max 6° (`useTilt(6)`).
+CSS 3D, framer-motion and a lazy GSAP/ScrollTrigger timeline. The `DOCS` array owns every fictional transaction, source reference, matched row and journal line; no client data is imported. Three sharp DOM panels fan out from a stack (`x` position %, `rot` rotateY°). Desktop pins the whole Evidence standard section for `+=150%` with 0.45s scrub. Card → bank → invoice activate at timeline positions 0 / 0.31 / 0.62: rows reveal, the matched row highlights, a token follows the SVG connector with MotionPathPlugin, and the coded ledger line appears. At 0.94 all panels remain lit and “Ties to statement” appears. Stage tilt follows the cursor, max 6° (`useTilt(6)`). Phone layouts stack each document over its own ledger line with viewport-triggered reveals and no pin. Reduced motion skips GSAP and shows the complete matched state.
 
 ## Portal preview — `PortalPreview.tsx`
 Glass panel; `rotateX` 25°→0 driven by `useScroll` (spring-smoothed). Layers separate in Z (60/36/18px at peak) then settle to 35%. Cursor tilt max 4°. Data is the fictional `SAMPLE_MONTHS` / `SAMPLE_EXPENSES`, labelled "Sample data".
