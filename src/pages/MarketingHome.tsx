@@ -12,32 +12,13 @@ import {
 } from "lucide-react";
 import { MarketingShell } from "@/components/marketing/MarketingShell";
 import { Section } from "@/components/marketing/Section";
-import { MizanBalance3D } from "@/components/brand/MizanBalance3D";
 import { SectionBoundary } from "@/components/marketing/SectionBoundary";
 import { DepthAccents, PerspectiveShowcase, TiltCard } from "@/components/marketing/depth";
 
-import { RevenueExpenseChart } from "@/components/charts/RevenueExpenseChart";
-import { CategoryDonut } from "@/components/charts/CategoryDonut";
-
-/** Illustrative figures for the product showcase — clearly labelled as a sample. */
-const SAMPLE_MONTHS = [
-  { month: "Oct", revenue: 42800, expenses: 31240 },
-  { month: "Nov", revenue: 51360, expenses: 34910 },
-  { month: "Dec", revenue: 47120, expenses: 29880 },
-  { month: "Jan", revenue: 58940, expenses: 36420 },
-  { month: "Feb", revenue: 54210, expenses: 33150 },
-  { month: "Mar", revenue: 63480, expenses: 38760 },
-];
-
-const SAMPLE_COMPOSITION = [
-  { name: "Inventory Purchases", value: 84200 },
-  { name: "Payroll & Contractors", value: 46800 },
-  { name: "Vehicle & Equipment", value: 21400 },
-  { name: "Title & Registration", value: 14750 },
-  { name: "Insurance", value: 9600 },
-  { name: "Office & Software", value: 6180 },
-  { name: "Bank & Merchant Fees", value: 3240 },
-];
+import { HeroStory } from "@/components/marketing/experience/HeroStory";
+import { EvidenceDocs } from "@/components/marketing/experience/EvidenceDocs";
+import { PortalPreview } from "@/components/marketing/experience/PortalPreview";
+import { RevealText, listItem, listParent } from "@/components/marketing/experience/Reveal";
 
 const PILLARS = [
   {
@@ -91,22 +72,16 @@ const PROCESS = [
 const MarketingHome = () => (
   <MarketingShell>
     {/* ============================= Hero ============================= */}
-    <section className="relative overflow-hidden">
-      <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-10 px-5 pb-14 pt-14 sm:px-8 sm:pb-20 sm:pt-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-6">
+    <HeroStory
+      copy={
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="min-w-0"
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-            <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-            Bookkeeping &amp; financial reporting
-          </span>
-
-          <h1 className="headline-editorial mt-7 text-[38px] text-foreground sm:text-[54px] lg:text-[60px]">
+          <h1 className="headline-editorial text-[38px] text-foreground sm:text-[54px] lg:text-[60px]">
             Books that tie to the
-            <span className="text-primary"> statement</span>, every month.
+            <span className="text-sheen"> statement</span>, every month.
           </h1>
 
           <p className="mt-6 max-w-[54ch] text-[15.5px] leading-relaxed text-muted-foreground sm:text-[17px]">
@@ -137,54 +112,47 @@ const MarketingHome = () => (
               { k: "Quote structure", v: "Fixed fee" },
             ].map((s) => (
               <div key={s.k} className="min-w-0">
-                <dt className="eyebrow-label">{s.k}</dt>
-                <dd className="stat-display mt-2 truncate text-[16px] sm:text-[18px]" title={s.v}>
+                <dt className="text-[12px] text-muted-foreground">{s.k}</dt>
+                <dd className="stat-display mt-1.5 truncate text-[16px] sm:text-[18px]" title={s.v}>
                   {s.v}
                 </dd>
               </div>
             ))}
           </dl>
         </motion.div>
+      }
+    />
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mx-auto h-[340px] w-full max-w-[620px] sm:h-[480px] lg:h-[600px]"
-        >
-          <SectionBoundary label="hero-sculpture">
-            <MizanBalance3D className="h-full w-full" />
-          </SectionBoundary>
-        </motion.div>
-
-      </div>
-    </section>
-
+    <div className="handoff-sheet">
     {/* ============================= Pillars ============================= */}
     <Section
       eyebrow="The standard"
       title="Bookkeeping held to an accountant’s evidence standard."
       lede="Most small-business books fall apart under review because the numbers were never tied to anything. We work the other way round: the documents come first."
     >
-      <div className="depth-stage mt-14 grid grid-cols-1 gap-6 md:grid-cols-3">
-        {PILLARS.map((p, i) => (
-          <motion.div
-            key={p.title}
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.5, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="min-w-0"
-          >
-            <TiltCard as="article" className="surface-panel tilt-surface flex h-full flex-col overflow-hidden p-7">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+      <div className="mt-14 grid grid-cols-1 items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+        <motion.ul
+          variants={listParent}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, margin: "-80px" }}
+          className="order-2 space-y-8 lg:order-1"
+        >
+          {PILLARS.map((p) => (
+            <motion.li key={p.title} variants={listItem} className="flex gap-5">
+              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
                 <p.icon className="h-[18px] w-[18px]" aria-hidden="true" />
               </span>
-              <h3 className="headline-editorial mt-6 text-[18px] text-foreground">{p.title}</h3>
-              <p className="mt-3 text-[13.5px] leading-relaxed text-muted-foreground">{p.body}</p>
-            </TiltCard>
-          </motion.div>
-        ))}
+              <div className="min-w-0">
+                <h3 className="headline-editorial text-[18px] text-foreground">{p.title}</h3>
+                <p className="mt-2.5 text-[13.5px] leading-relaxed text-muted-foreground">{p.body}</p>
+              </div>
+            </motion.li>
+          ))}
+        </motion.ul>
+        <div className="order-1 lg:order-2">
+          <EvidenceDocs />
+        </div>
       </div>
     </Section>
 
@@ -194,21 +162,7 @@ const MarketingHome = () => (
       title="You see the same reporting we do."
       lede="Clients get a private workbook with reconciled registers, categorised detail and full statements — not a PDF dropped in an inbox once a quarter."
     >
-      <PerspectiveShowcase className="mt-14">
-        <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1.25fr_1fr]">
-          <RevenueExpenseChart
-            data={SAMPLE_MONTHS}
-            period="Oct 1, 2025 – Mar 31, 2026"
-            basis="Illustrative sample · Not client data"
-          />
-          <CategoryDonut
-            data={SAMPLE_COMPOSITION}
-            period="Oct 1, 2025 – Mar 31, 2026"
-            basis="Illustrative sample · Not client data"
-            featured
-          />
-        </div>
-      </PerspectiveShowcase>
+      <PortalPreview />
 
       <div className="depth-stage mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
         {[
@@ -246,9 +200,16 @@ const MarketingHome = () => (
       lede="We deliberately don’t sell tax prep, audit or advisory. Bookkeeping and reporting is the whole practice."
     >
       <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-[1fr_0.85fr] lg:gap-16">
-        <ul className="min-w-0">
+        <motion.ul
+          className="min-w-0"
+          variants={listParent}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, margin: "-80px" }}
+        >
           {SERVICE_SUMMARY.map((s, i) => (
-            <li
+            <motion.li
+              variants={listItem}
               key={s.name}
               className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-white/[0.06] py-5"
             >
@@ -266,9 +227,9 @@ const MarketingHome = () => (
               >
                 {s.detail}
               </span>
-            </li>
+            </motion.li>
           ))}
-          <li className="pt-7">
+          <motion.li variants={listItem} className="pt-7">
             <Link
               to="/services"
               className="inline-flex items-center gap-2 text-[13.5px] text-primary transition-opacity duration-150 hover:opacity-80"
@@ -276,11 +237,11 @@ const MarketingHome = () => (
               Full scope and deliverables
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
-          </li>
-        </ul>
+          </motion.li>
+        </motion.ul>
 
         <div className="surface-panel h-fit p-7 sm:p-8">
-          <span className="eyebrow-label">What you get every month</span>
+          <span className="text-[14px] font-medium text-foreground">What you get every month</span>
           <ul className="mt-6 space-y-4">
             {[
               "Coded and classified transaction register",
@@ -339,9 +300,8 @@ const MarketingHome = () => (
           className="pointer-events-none absolute inset-x-0 -top-1/2 h-[200%] bg-[radial-gradient(ellipse_at_center,hsl(var(--primary)/0.12),transparent_62%)]"
         />
         <div className="relative mx-auto max-w-[58ch]">
-          <span className="eyebrow-label">Next step</span>
-          <h2 className="headline-editorial mt-4 text-[30px] text-foreground sm:text-[42px]">
-            Tell us where the books stand. We’ll quote it.
+          <h2 className="headline-editorial text-[30px] text-foreground sm:text-[42px]">
+            <RevealText>Tell us where the books stand. We’ll quote it.</RevealText>
           </h2>
           <p className="mt-5 text-[15px] leading-relaxed text-muted-foreground">
             Five minutes of detail is enough for a real scope and a fixed monthly fee — usually back
@@ -365,6 +325,7 @@ const MarketingHome = () => (
         </div>
       </div>
     </section>
+    </div>
   </MarketingShell>
 );
 

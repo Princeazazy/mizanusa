@@ -1,4 +1,5 @@
 import { Clock, MailCheck, ShieldCheck } from "lucide-react";
+import { RevealText } from "@/components/marketing/experience/Reveal";
 import { MarketingShell } from "@/components/marketing/MarketingShell";
 import { QuoteForm } from "@/components/marketing/QuoteForm";
 import { TiltCard } from "@/components/marketing/depth";
@@ -25,9 +26,8 @@ const QuotePage = () => (
   <MarketingShell>
     <section className="mx-auto max-w-[1280px] px-5 pt-16 sm:px-8 sm:pt-20">
       <div className="max-w-[62ch]">
-        <span className="eyebrow-label">Request a quote</span>
-        <h1 className="headline-editorial mt-5 text-[34px] text-foreground sm:text-[46px]">
-          Tell us where your books stand today.
+        <h1 className="headline-editorial text-[34px] text-foreground sm:text-[46px]">
+          <RevealText>Tell us where your books stand today.</RevealText>
         </h1>
         <p className="mt-6 text-[15px] leading-relaxed text-muted-foreground sm:text-[16px]">
           Answer six short questions. We’ll come back with the scope, the close cadence and a fixed

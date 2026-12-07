@@ -2,9 +2,10 @@ import { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { SectionBoundary } from "@/components/marketing/SectionBoundary";
 import { DepthAccents, DepthHorizon } from "@/components/marketing/depth";
+import { RevealText } from "@/components/marketing/experience/Reveal";
 
 
-/** Consistent editorial section wrapper for the marketing routes. */
+/** Consistent editorial section wrapper for the marketing routes. `eyebrow` is only a section label for error isolation — not rendered. */
 export const Section = ({
   eyebrow,
   title,
@@ -34,12 +35,11 @@ export const Section = ({
   >
     {horizon && <DepthHorizon className="absolute inset-x-0 top-0" />}
     {depth && <DepthAccents />}
-    {(eyebrow || title || lede) && (
+    {(title || lede) && (
       <div className={cn("max-w-[62ch]", align === "center" && "mx-auto text-center")}>
-        {eyebrow && <span className="eyebrow-label">{eyebrow}</span>}
         {title && (
-          <h2 className="headline-editorial mt-4 text-[30px] text-foreground sm:text-[40px]">
-            {title}
+          <h2 className="headline-editorial text-[30px] text-foreground sm:text-[40px]">
+            <RevealText>{title}</RevealText>
           </h2>
         )}
         {lede && (

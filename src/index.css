@@ -968,3 +968,64 @@
 @media (prefers-reduced-motion: reduce) {
   .depth-reflection { filter: blur(30px); }
 }
+
+/* ===================== Marketing 3D experience ===================== */
+@layer components {
+  .reveal-mask { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+  .text-sheen {
+    background: linear-gradient(100deg, hsl(var(--primary)) 0%, hsl(var(--primary)) 40%, hsl(170 90% 82%) 50%, hsl(var(--primary)) 60%, hsl(var(--primary)) 100%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: mz-sheen 7s ease-in-out infinite;
+  }
+  .hero-stage canvas {
+    -webkit-mask-image: radial-gradient(ellipse 72% 66% at 50% 50%, #000 70%, transparent 100%);
+    mask-image: radial-gradient(ellipse 72% 66% at 50% 50%, #000 70%, transparent 100%);
+  }
+  .handoff-sheet { position: relative; z-index: 2; background: hsl(var(--background)); }
+  @media (min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .handoff-sheet {
+      margin-top: -30vh; border-radius: 28px 28px 0 0;
+      box-shadow: 0 -40px 80px -20px hsl(var(--background));
+      border-top: 1px solid hsl(var(--foreground) / 0.06);
+    }
+  }
+  .evidence-stage { perspective: 1200px; }
+  .evidence-plane {
+    transform-style: preserve-3d; transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+    transform: rotateX(calc(8deg + var(--rx, 0deg))) rotateY(var(--ry, 0deg));
+  }
+  .doc-panel {
+    transform-style: preserve-3d; border-radius: 10px;
+    background: linear-gradient(160deg, hsl(var(--foreground) / 0.09), hsl(var(--foreground) / 0.03));
+    border: 1px solid hsl(var(--foreground) / 0.1);
+    box-shadow: 0 30px 60px -30px hsl(0 0% 0% / 0.8);
+    backdrop-filter: blur(8px);
+  }
+  .ledger-entry {
+    border-radius: 10px; background: hsl(var(--background) / 0.85);
+    border: 1px solid hsl(var(--primary) / 0.35);
+  }
+  .portal-stage { perspective: 1600px; }
+  .portal-rot { transform-style: preserve-3d; transform-origin: 50% 100%; }
+  .portal-tilt {
+    transform-style: preserve-3d; transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  }
+  .portal-glass {
+    transform-style: preserve-3d; border-radius: 22px;
+    background: linear-gradient(170deg, hsl(var(--foreground) / 0.06), hsl(var(--foreground) / 0.015));
+    border: 1px solid hsl(var(--foreground) / 0.08);
+    box-shadow: 0 60px 120px -50px hsl(0 0% 0% / 0.9), inset 0 1px 0 hsl(var(--foreground) / 0.06);
+    backdrop-filter: blur(14px);
+  }
+  .portal-layer {
+    border-radius: 16px; background: hsl(var(--background) / 0.7);
+    border: 1px solid hsl(var(--foreground) / 0.07);
+  }
+}
+@keyframes mz-sheen { 0%, 70% { background-position: 100% 0 } 100% { background-position: -50% 0 } }
+@media (prefers-reduced-motion: reduce) {
+  .text-sheen { animation: none; }
+  .reveal-mask > * { transform: none !important; }
+}

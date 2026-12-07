@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { MarketingShell } from "@/components/marketing/MarketingShell";
@@ -95,8 +96,12 @@ const ServicesPage = () => (
     <section className="mx-auto max-w-[1280px] px-5 pb-6 sm:px-8">
       <div className="grid grid-cols-1 gap-6">
         {SERVICES.map((s, i) => (
-          <article
+          <motion.article
             key={s.id}
+            initial={{ opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             className="surface-panel grid grid-cols-1 gap-8 p-7 sm:p-9 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14"
           >
             <div className="min-w-0">
@@ -132,7 +137,7 @@ const ServicesPage = () => (
                 ))}
               </ul>
             </div>
-          </article>
+          </motion.article>
         ))}
       </div>
     </section>

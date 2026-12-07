@@ -1,5 +1,7 @@
+import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
+import { RevealText } from "@/components/marketing/experience/Reveal";
 import { MarketingShell } from "@/components/marketing/MarketingShell";
 import { Section } from "@/components/marketing/Section";
 import { MizanBalance3D } from "@/components/brand/MizanBalance3D";
@@ -27,9 +29,8 @@ const AboutPage = () => (
   <MarketingShell>
     <section className="mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-12 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[1.1fr_0.9fr]">
       <div className="min-w-0">
-        <span className="eyebrow-label">About Mizan</span>
-        <h1 className="headline-editorial mt-5 text-[36px] text-foreground sm:text-[50px]">
-          Named for the balance, held to the balance.
+        <h1 className="headline-editorial text-[36px] text-foreground sm:text-[50px]">
+          <RevealText>Named for the balance, held to the balance.</RevealText>
         </h1>
         <p className="mt-6 max-w-[56ch] text-[15.5px] leading-relaxed text-muted-foreground sm:text-[16.5px]">
           <em className="not-italic text-foreground/90">Mizan</em> (ميزان) is the scale — the
@@ -56,13 +57,20 @@ const AboutPage = () => (
     >
       <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2">
         {PRINCIPLES.map((p, i) => (
-          <article key={p.title} className="surface-panel p-7 sm:p-8">
+          <motion.article
+            key={p.title}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.7, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
+            className="surface-panel p-7 sm:p-8"
+          >
             <span className="stat-display text-[12px] text-primary">
               {String(i + 1).padStart(2, "0")}
             </span>
             <h3 className="headline-editorial mt-5 text-[19px] text-foreground">{p.title}</h3>
             <p className="mt-3.5 text-[13.5px] leading-relaxed text-muted-foreground">{p.body}</p>
-          </article>
+          </motion.article>
         ))}
       </div>
     </Section>

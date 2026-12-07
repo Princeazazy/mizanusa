@@ -4,6 +4,7 @@ import mizanMark from "@/assets/mizan-mark.png";
 import { MarketingHeader } from "./MarketingHeader";
 import { LoginLink, LoginRole } from "@/components/auth/LoginNav";
 import { ParallaxField } from "./depth";
+import { SmoothScroll } from "./experience/SmoothScroll";
 
 const COLUMNS: { heading: string; links: { to?: string; role?: LoginRole; label: string }[] }[] = [
   {
@@ -85,7 +86,8 @@ export const MarketingFooter = () => (
 
 /** Shared chrome for every public marketing route. */
 export const MarketingShell = ({ children }: { children: ReactNode }) => (
-  <div className="relative min-h-screen overflow-x-hidden futuristic-bg">
+  <div className="relative min-h-screen overflow-x-clip futuristic-bg">
+    <SmoothScroll />
     <ParallaxField />
     <div className="light-beam light-beam-left opacity-40" />
     <div className="light-beam light-beam-right opacity-40" />
