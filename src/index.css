@@ -978,10 +978,40 @@
     -webkit-background-clip: text; background-clip: text; color: transparent;
     animation: mz-sheen 7s ease-in-out infinite;
   }
-  .hero-stage canvas {
-    -webkit-mask-image: radial-gradient(ellipse 72% 66% at 50% 50%, #000 70%, transparent 100%);
-    mask-image: radial-gradient(ellipse 72% 66% at 50% 50%, #000 70%, transparent 100%);
+  .hero-story, .hero-stage, .marketing-canvas,
+  .marketing-balance, .evidence-stage, .evidence-plane,
+  .portal-stage, .portal-rot, .portal-tilt {
+    background: none;
+    border: 0;
+    box-shadow: none;
+    overflow: visible;
   }
+  .marketing-scene-layer {
+    position: absolute;
+    inset: -5% -12%;
+    background: none;
+    -webkit-mask-image: radial-gradient(ellipse closest-side at 50% 50%, hsl(var(--foreground)) 76%, transparent 100%);
+    mask-image: radial-gradient(ellipse closest-side at 50% 50%, hsl(var(--foreground)) 76%, transparent 100%);
+  }
+  @media (min-width: 1024px) {
+    .marketing-scene-layer { inset: -8% -20%; }
+  }
+  .marketing-canvas canvas, .marketing-balance canvas {
+    background: none;
+  }
+  .marketing-balance {
+    -webkit-mask-image: radial-gradient(ellipse closest-side, hsl(var(--foreground)) 78%, transparent 100%);
+    mask-image: radial-gradient(ellipse closest-side, hsl(var(--foreground)) 78%, transparent 100%);
+  }
+  /* Shared auth artwork is unchanged; strip its CSS glow/filter only here. */
+  .marketing-poster .mz-halo,
+  .marketing-balance .pointer-events-none.absolute {
+    display: none;
+  }
+  .marketing-poster svg, .marketing-balance svg {
+    filter: none !important;
+  }
+  .marketing-poster svg { width: 78%; }
   .handoff-sheet { position: relative; z-index: 2; background: hsl(var(--background)); }
   @media (min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     .handoff-sheet {
@@ -1013,11 +1043,10 @@
     transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   }
   .portal-glass {
-    transform-style: preserve-3d; border-radius: 22px;
-    background: linear-gradient(170deg, hsl(var(--foreground) / 0.06), hsl(var(--foreground) / 0.015));
-    border: 1px solid hsl(var(--foreground) / 0.08);
-    box-shadow: 0 60px 120px -50px hsl(0 0% 0% / 0.9), inset 0 1px 0 hsl(var(--foreground) / 0.06);
-    backdrop-filter: blur(14px);
+    transform-style: preserve-3d;
+    background: none;
+    border: 0;
+    box-shadow: none;
   }
   .portal-layer {
     border-radius: 16px; background: hsl(var(--background) / 0.7);

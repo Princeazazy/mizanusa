@@ -1,14 +1,11 @@
-import { Suspense, useEffect, useMemo, useRef, useState, type MutableRefObject } from "react";
+import { Suspense, useEffect, useMemo, useRef, type MutableRefObject } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import {
   AdaptiveDpr,
-  ContactShadows,
   Environment,
   Lightformer,
-  PerformanceMonitor,
   RoundedBox,
 } from "@react-three/drei";
-import { EffectComposer, Bloom, SMAA, Vignette, Noise } from "@react-three/postprocessing";
 import { ACESFilmicToneMapping, CanvasTexture, MathUtils, Quaternion, SRGBColorSpace, Vector3 } from "three";
 import type { Group, Mesh, MeshPhysicalMaterial, PointLight } from "three";
 import type { StoryState } from "./prefs";
@@ -18,9 +15,8 @@ import type { StoryState } from "./prefs";
  * Every tunable lives in PARAMS; see docs/3D_SCENE.md.
  */
 export const PARAMS = {
-  bg: "#060809",
-  obsidian: { color: "#0b0e12", metalness: 0.35, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.05 },
-  gold: { color: "#c9a25b", metalness: 1, roughness: 0.2 },
+  obsidian: { color: "#182129", metalness: 0.35, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.05 },
+  gold: { color: "#d8b978", metalness: 1, roughness: 0.16 },
   teal: { color: "#2ee6c5", emissive: "#2ee6c5", base: 1.4, pulse: 3.2 },
   /** Beam tilt (rad) at progress 0 — cash pan heavier. */
   startTilt: 0.16,
@@ -32,6 +28,7 @@ export const PARAMS = {
   hang: 1.15,
   sheets: 5,
   camera: { pos: [0, 1.85, 9.6] as [number, number, number], fov: 32, pushIn: 2.4 },
+  lighting: { exposure: 1.65, ambient: 0.45, key: 3, fill: 1.1 },
   /** Max drag yaw (rad). */
   maxYaw: (60 * Math.PI) / 180,
 };
@@ -48,7 +45,8 @@ const usePaperTexture = () =>
     const c = document.createElement("canvas");
     c.width = 256;
     c.height = 340;
-    const g = c.getContext("2d")!;
+    const g = c.getContext("2d");
+    if (!g) return null;
     g.fillStyle = "#e9e6de";
     g.fillRect(0, 0, 256, 340);
     g.fillStyle = "#c9c4b8";
@@ -114,7 +112,7 @@ const CashStack = () => (
     {[0, 1, 2, 3].map((i) => (
       <group key={i} position={[0, 0.045 + i * 0.07, 0]} rotation={[0, i * 0.18 - 0.2, 0]}>
         <RoundedBox args={[0.7, 0.06, 0.36]} radius={0.01} smoothness={2}>
-          <meshPhysicalMaterial color="#1c2a27" roughness={0.6} metalness={0.1} clearcoat={0.3} />
+          <meshPhysicalMaterial color="#3c5149" roughness={0.6} metalness={0.1} clearcoat={0.3} />
         </RoundedBox>
         <mesh position={[0, 0, 0]}>
           <boxGeometry args={[0.12, 0.062, 0.365]} />
@@ -180,7 +178,7 @@ const Scale = ({ storyRef, onReady }: { storyRef: MutableRefObject<StoryState>; 
   const sweep = useRef<PointLight>(null);
   const shown = useRef(0);
   const sim = useRef({ angle: PARAMS.startTilt, vel: 0, yaw: 0, p: storyRef.current.progress, pulse: 1, fired: false, frames: 0 });
-  const { camera } = useThree();
+  const { camera, size } = useThree();
   const look = useMemo(() => new Vector3(), []);
 
   useFrame(({ clock }, rawDt) => {
@@ -227,7 +225,9 @@ const Scale = ({ storyRef, onReady }: { storyRef: MutableRefObject<StoryState>; 
     const [cx, cy, cz] = PARAMS.camera.pos;
     const tx = cx + Math.sin(t * 0.12) * 0.18 + s.px * 0.25;
     const ty = cy + Math.cos(t * 0.1) * 0.08 - s.py * 0.2 + push * 0.7;
-    const tz = cz - push * PARAMS.camera.pushIn;
+    // Keep both pans inside the transparent fade at every aspect ratio.
+    const fitZ = 2.75 / (Math.tan(PARAMS.camera.fov * Math.PI / 360) * (size.width / Math.max(1, size.height)));
+    const tz = Math.max(cz, fitZ) - push * PARAMS.camera.pushIn;
     camera.position.x = MathUtils.damp(camera.position.x, tx, 3, dt);
     camera.position.y = MathUtils.damp(camera.position.y, ty, 3, dt);
     camera.position.z = MathUtils.damp(camera.position.z, tz, 3, dt);
@@ -325,50 +325,42 @@ const OffscreenPause = ({ target }: { target: MutableRefObject<HTMLDivElement | 
 export default function HeroScale3D({
   storyRef,
   onReady,
-  post,
   mobile,
 }: {
   storyRef: MutableRefObject<StoryState>;
   onReady: () => void;
-  post: boolean;
   mobile: boolean;
 }) {
   const wrap = useRef<HTMLDivElement>(null);
-  const [fx, setFx] = useState(post);
   const maxDpr = mobile ? 1.5 : 2;
 
   return (
-    <div ref={wrap} className="h-full w-full">
+    <div ref={wrap} className="marketing-canvas h-full w-full">
       <Canvas
         dpr={[1, maxDpr]}
         camera={{ position: PARAMS.camera.pos, fov: PARAMS.camera.fov }}
-        gl={{ antialias: !fx, alpha: false, powerPreference: "high-performance", toneMapping: ACESFilmicToneMapping, toneMappingExposure: 1.2 }}
+        gl={{ antialias: true, alpha: true, premultipliedAlpha: true, powerPreference: "high-performance", toneMapping: ACESFilmicToneMapping, toneMappingExposure: PARAMS.lighting.exposure }}
         shadows
-        onCreated={({ gl }) => gl.setClearColor(PARAMS.bg, 1)}
+        onCreated={({ gl, scene }) => {
+          scene.background = null;
+          gl.setClearColor(0, 0);
+          gl.setClearAlpha(0);
+        }}
         style={{ touchAction: "pan-y" }}
       >
         <OffscreenPause target={wrap} />
-        <PerformanceMonitor onDecline={() => setFx(false)} />
         <AdaptiveDpr />
-        <ambientLight intensity={0.15} />
-        <directionalLight position={[3, 6, 4]} intensity={1.2} castShadow shadow-mapSize={[1024, 1024]} />
+        <ambientLight intensity={PARAMS.lighting.ambient} />
+        <directionalLight position={[3, 6, 4]} intensity={PARAMS.lighting.key} castShadow shadow-mapSize={[1024, 1024]} />
+        <directionalLight position={[-3, 2, 5]} intensity={PARAMS.lighting.fill} />
         <Suspense fallback={null}>
           <Environment resolution={256} frames={1}>
-            <Lightformer form="rect" intensity={4} color="#eef6ff" position={[0, 5, 1]} rotation-x={Math.PI / 2} scale={[10, 0.6, 1]} />
-            <Lightformer form="rect" intensity={2.6} color="#f3c27a" position={[-5, 2, 1]} rotation-y={Math.PI / 2} scale={[3, 4, 1]} />
+            <Lightformer form="rect" intensity={5.5} color="#eef6ff" position={[0, 5, 1]} rotation-x={Math.PI / 2} scale={[10, 0.6, 1]} />
+            <Lightformer form="rect" intensity={3.6} color="#f3c27a" position={[-5, 2, 1]} rotation-y={Math.PI / 2} scale={[3, 4, 1]} />
             <Lightformer form="rect" intensity={1.4} color="#2ee6c5" position={[5, 2, -3]} rotation-y={-Math.PI / 2} scale={[2, 5, 1]} />
-            <Lightformer form="ring" intensity={0.8} color="#ffffff" position={[0, 2, 6]} scale={3} />
+            <Lightformer form="ring" intensity={2} color="#ffffff" position={[0, 2, 6]} scale={3} />
           </Environment>
           <Scale storyRef={storyRef} onReady={onReady} />
-          <ContactShadows position={[0, 0.001, 0]} opacity={0.55} scale={6} blur={2.6} far={3} frames={mobile ? 1 : Infinity} />
-          {fx && (
-            <EffectComposer multisampling={0}>
-              <SMAA />
-              <Bloom intensity={0.35} luminanceThreshold={0.85} luminanceSmoothing={0.15} mipmapBlur />
-              <Vignette offset={0.3} darkness={0.55} />
-              <Noise opacity={0.025} premultiply />
-            </EffectComposer>
-          )}
         </Suspense>
       </Canvas>
     </div>

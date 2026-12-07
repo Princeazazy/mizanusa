@@ -4,3 +4,4 @@
 - `src/components/brand/MizanBalance3D.tsx` is shared with `/auth`; the marketing hero uses its own `HeroScale3D`. Why: marketing changes must not alter the sign-in page.
 - Marketing previews use fictional sample data only, labelled "Sample data". Why: never expose client books publicly.
 - GSAP, Lenis and R3F chunks are dynamically imported. Why: first paint stays readable and clickable without 3D.
+- Marketing canvases clear to alpha zero without fullscreen postprocessing; mask the expanded scene layer and scope shared-artwork overrides to marketing. Why: the page background must continue behind every scene without changing auth artwork.

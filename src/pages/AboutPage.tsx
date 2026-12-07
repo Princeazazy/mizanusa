@@ -46,7 +46,7 @@ const AboutPage = () => (
         </p>
       </div>
 
-      <div className="relative mx-auto h-[280px] w-full max-w-[460px] sm:h-[400px]">
+      <div className="marketing-balance relative mx-auto h-[280px] w-full max-w-[460px] sm:h-[400px]">
         <MizanBalance3D className="h-full w-full" />
       </div>
     </section>

@@ -9,9 +9,9 @@ Procedural R3F scale. All tunables are in `PARAMS` at the top of `HeroScale3D.ts
 
 | Param | Meaning |
 |---|---|
-| `bg` | Canvas clear colour; matches `--background`. Canvas edges fade via CSS mask (`.hero-stage canvas`). |
+| `lighting` | Exposure 1.65, ambient 0.45, key 3, fill 1.1; adjust these to tune visibility without lifting the page background. |
 | `obsidian` | Physical material for plinth, column, beam, pans (clearcoat 1). |
-| `gold` | Polished warm gold (metalness 1, roughness 0.2). |
+| `gold` | Polished warm gold (metalness 1, roughness 0.16). |
 | `teal` | Beam inlay emissive; `base` resting intensity, `pulse` peak added when the books tie. |
 | `startTilt` | Beam angle (rad) at scroll progress 0 — cash pan heavier. |
 | `cursorTilt` | Max extra dip toward the cursor side. |
@@ -21,11 +21,11 @@ Procedural R3F scale. All tunables are in `PARAMS` at the top of `HeroScale3D.ts
 | `camera` | Base position, fov, `pushIn` distance at the end of the story. |
 | `maxYaw` | Drag-rotate limit (±60°); releases ease back to 0. |
 
-Lighting: drei `Environment` with lightformers (cool top strip, warm gold side, faint teal rim, front ring), a directional key with shadows, a warm point light sweeping slowly across the gold, `ContactShadows`. ACES Filmic tone mapping, exposure 1.2.
+Lighting: drei `Environment` with brighter lightformers (cool top strip 5.5, warm gold side 3.6, faint teal rim 1.4, front ring 2), directional key and fill, and a warm point light sweeping slowly across the gold. ACES Filmic tone mapping, exposure 1.65.
 
-Post (desktop with ≥5 cores / memory only, dropped by `PerformanceMonitor` on decline): SMAA, Bloom (threshold 0.85, intensity 0.35 — only the emissive inlay and hot gold highlights pass), Vignette, Noise 0.025.
+Transparency: `alpha: true`, `premultipliedAlpha: true`, clear colour alpha 0, no scene background. No EffectComposer, Bloom, Vignette, Noise or contact-shadow plane; the model floats on the existing page gradients and grid. Native antialiasing is enabled. `.marketing-scene-layer` extends 12% beyond each column edge (20% desktop), with a radial alpha mask reaching zero at the ellipse boundary. Camera distance fits the pans inside the fade on narrow aspect ratios.
 
-Performance: DPR `[1, 2]` desktop / `[1, 1.5]` mobile, `AdaptiveDpr`, frameloop set to `never` when offscreen (IntersectionObserver), three/R3F/postprocessing and GSAP are lazy chunks.
+Performance: DPR `[1, 2]` desktop / `[1, 1.5]` mobile, `AdaptiveDpr`, frameloop set to `never` when offscreen (IntersectionObserver), three/R3F and GSAP are lazy chunks.
 
 ### Scroll story
 `HeroStory` writes `story.progress` (0→1) from a GSAP ScrollTrigger:
@@ -36,6 +36,7 @@ Performance: DPR `[1, 2]` desktop / `[1, 1.5]` mobile, `AdaptiveDpr`, frameloop 
 The scene damps toward the target (`MathUtils.damp`, λ=4), so jumps/fast scrolls animate and the end state is always reached. Timeline (in progress units): sheets fall 0.06–0.68 (staggered 0.12), beam levels 0.05–0.72, teal pulse fires once at 0.74 (re-arms below 0.6), camera push-in toward the needle 0.74–1. The section after the hero (`.handoff-sheet`) has `margin-top: -30vh` on pinned layouts so it slides up over the hero during the push-in.
 
 Poster: `BalancePoster` (SVG) is shown until the scene has rendered 4 frames, then crossfades (700ms out / 1000ms in). It is also the permanent fallback with no WebGL or reduced motion.
+Marketing-only CSS removes the shared poster's halo and SVG filter, and places it inside the same transparent scene mask. The About scale already clears to alpha zero; `.marketing-balance` masks its bounds and disables its CSS glows/filtered poster without changing the shared auth scene. Evidence and portal stage wrappers have no background, border or shadow; individual document/report layers retain their translucent material surfaces.
 
 Cursor: mouse only. `px/py` drive camera parallax and the beam dip; drag rotates (yaw). Touch never captures scroll (`touch-action: pan-y`).
 

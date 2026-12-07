@@ -111,17 +111,18 @@ export const HeroStory = ({ copy }: { copy: ReactNode }) => {
   }, [use3D]);
 
   return (
-    <section ref={section} className="hero-story relative overflow-hidden lg:h-[calc(100vh-88px)] lg:min-h-[640px]">
+    <section ref={section} className="hero-story relative lg:h-[calc(100vh-88px)] lg:min-h-[640px]">
       <div className="mx-auto grid h-full max-w-[1320px] grid-cols-1 items-center gap-6 px-5 pb-14 pt-6 sm:px-8 sm:pt-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-2 lg:py-0">
-        <div className="order-2 min-w-0 lg:order-1">{copy}</div>
+        <div className="relative z-10 order-2 min-w-0 lg:order-1">{copy}</div>
         <div
           ref={stage}
           data-testid="hero-stage"
           data-ready={ready || !use3D ? "true" : "false"}
           className="hero-stage relative order-1 mx-auto aspect-[1/0.95] w-full max-w-[760px] cursor-grab lg:order-2 lg:aspect-auto lg:h-full lg:max-h-[780px]"
         >
+          <div className="marketing-scene-layer">
           <div
-            className="absolute inset-0 transition-opacity duration-700"
+            className="marketing-poster absolute inset-0 transition-opacity duration-700"
             style={{ opacity: ready && use3D ? 0 : 1 }}
             aria-hidden={ready && use3D}
           >
@@ -134,13 +135,13 @@ export const HeroStory = ({ copy }: { copy: ReactNode }) => {
                   <HeroScale3D
                     storyRef={story}
                     onReady={() => setReady(true)}
-                    post={prefs.desktop && !prefs.lowPower}
                     mobile={!prefs.desktop}
                   />
                 </Suspense>
               </SectionBoundary>
             </div>
           )}
+          </div>
         </div>
       </div>
     </section>
