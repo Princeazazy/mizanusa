@@ -7,18 +7,18 @@ import { TiltCard } from "@/components/marketing/depth";
 const ASSURANCES = [
   {
     icon: Clock,
-    title: "One business day",
-    body: "Requests are reviewed by an accountant, not routed to a sales queue. You’ll hear back within one business day.",
+    title: "What happens next",
+    body: "We’ll review your request and get in touch to talk through your bookkeeping needs.",
   },
   {
     icon: MailCheck,
-    title: "A real scope, not a brochure",
-    body: "The reply names the deliverables, the close cadence and a fixed monthly fee for your specific situation.",
+    title: "A price you can plan around",
+    body: "You’ll receive a flat monthly quote with a clear explanation of what’s included.",
   },
   {
     icon: ShieldCheck,
     title: "No documents up front",
-    body: "We don’t ask for statements or logins until an engagement is agreed. The form below is all we need to quote.",
+    body: "No statements or account logins needed here. Just tell us a little about your business.",
   },
 ];
 
@@ -27,11 +27,11 @@ const QuotePage = () => (
     <section className="mx-auto max-w-[1280px] px-5 pt-16 sm:px-8 sm:pt-20">
       <div className="max-w-[62ch]">
         <h1 className="headline-editorial text-[34px] text-foreground sm:text-[46px]">
-          <RevealText>Tell us where your books stand today.</RevealText>
+          <RevealText>Let’s get your books in order.</RevealText>
         </h1>
         <p className="mt-6 text-[15px] leading-relaxed text-muted-foreground sm:text-[16px]">
-          Answer six short questions. We’ll come back with the scope, the close cadence and a fixed
-          monthly fee — including a plain answer if you need less than you think.
+          Tell us about your business and what you need help with.
+          We’ll get back to you with the next steps and a flat monthly quote.
         </p>
       </div>
     </section>
@@ -53,13 +53,13 @@ const QuotePage = () => (
         <div className="surface-panel-flat p-6">
           <span className="eyebrow-label">Already a client?</span>
           <p className="mt-3 text-[13px] leading-relaxed text-muted-foreground">
-            Your reconciled workbook, statements and exports live in the client portal.
+            Sign in to see your books, reports and documents.
           </p>
           <a
             href="/auth"
             className="mt-4 inline-flex text-[13px] text-primary transition-opacity duration-150 hover:opacity-80"
           >
-            Go to the client portal →
+            Client Login →
           </a>
         </div>
       </aside>

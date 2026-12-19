@@ -608,6 +608,93 @@
      Editorial layer — depth, rhythm and typographic discipline
      ========================================================= */
 
+  /* Public website: quiet editorial type and tactile, consistent controls.
+     Scoped here so workbook tables and account screens remain unchanged. */
+  .mizan-public {
+    --muted-foreground: 228 9% 67%;
+  }
+
+  .mizan-public .headline-editorial {
+    font-weight: 450;
+    letter-spacing: -0.04em;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+
+  .mizan-public h1 {
+    max-width: 19ch;
+  }
+
+  .mizan-public p {
+    text-wrap: pretty;
+    line-height: 1.7;
+  }
+
+  .mizan-public .surface-panel,
+  .mizan-public .surface-panel-flat {
+    background: hsl(var(--card) / 0.72);
+    border-color: hsl(var(--border) / 0.6);
+    border-radius: 16px;
+    box-shadow: none;
+  }
+
+  .mizan-public .marketing-cta,
+  .mizan-public form button[type="submit"] {
+    min-height: 48px;
+    padding-inline: 24px;
+    border-radius: 999px;
+    background: hsl(var(--foreground));
+    color: hsl(var(--background));
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    box-shadow: none;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  .mizan-public .marketing-cta:hover,
+  .mizan-public form button[type="submit"]:hover {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    transform: none;
+  }
+
+  .mizan-public header .marketing-cta {
+    min-height: 42px;
+    padding-inline: 20px;
+  }
+
+  .mizan-public .marketing-secondary {
+    min-height: 48px;
+    border-color: hsl(var(--border));
+    background: transparent;
+    transition: background-color 180ms ease, border-color 180ms ease;
+  }
+
+  .mizan-public .marketing-secondary:hover {
+    border-color: hsl(var(--foreground) / 0.4);
+    background: hsl(var(--foreground) / 0.04);
+  }
+
+  .mizan-public form input,
+  .mizan-public form textarea,
+  .mizan-public form button[role="combobox"] {
+    border-radius: 10px;
+    background: hsl(var(--background) / 0.55);
+    border-color: hsl(var(--border));
+    box-shadow: none;
+  }
+
+  .mizan-public form input,
+  .mizan-public form button[role="combobox"] {
+    min-height: 46px;
+  }
+
+  .mizan-public form label {
+    color: hsl(var(--foreground) / 0.85);
+    font-size: 14px;
+  }
+
   /* Base card — Origin language: near-black fill, large radius, hairline edge */
   .surface-panel {
     position: relative;

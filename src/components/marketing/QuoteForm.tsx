@@ -153,13 +153,12 @@ export const QuoteForm = () => {
           Request received
         </h3>
         <p className="mt-4 max-w-[50ch] text-[14.5px] leading-relaxed text-muted-foreground">
-          Thank you. A Mizan accountant will review your situation and reply within one business
-          day with a scope and a fixed monthly quote. If anything is urgent, mention it in a reply
-          to our email and we’ll move it up.
+          Thank you for getting in touch. We’ll review your request and contact you
+          about the next steps and your monthly quote.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Button variant="outline" onClick={() => setDone(false)}>
-            Submit another request
+            Send another request
           </Button>
           <Button className="gap-2 btn-glow" onClick={() => navigate("/services")}>
             See what’s included
@@ -196,7 +195,7 @@ export const QuoteForm = () => {
             id="q-name"
             value={values.name}
             onChange={(e) => set("name")(e.target.value)}
-            placeholder="Jordan Reyes"
+            placeholder="Your full name"
             autoComplete="name"
             maxLength={120}
             aria-invalid={!!errors.name}
@@ -208,7 +207,7 @@ export const QuoteForm = () => {
             id="q-business"
             value={values.businessName}
             onChange={(e) => set("businessName")(e.target.value)}
-            placeholder="Reyes Carpentry LLC"
+            placeholder="Your business name"
             autoComplete="organization"
             maxLength={160}
           />
@@ -233,7 +232,7 @@ export const QuoteForm = () => {
             type="tel"
             value={values.phone}
             onChange={(e) => set("phone")(e.target.value)}
-            placeholder="(215) 555-0142"
+            placeholder="Your phone number"
             autoComplete="tel"
             maxLength={40}
           />
@@ -276,7 +275,7 @@ export const QuoteForm = () => {
             id="q-message"
             value={values.message}
             onChange={(e) => set("message")(e.target.value)}
-            placeholder="Number of bank and card accounts, whether you use QuickBooks, payroll headcount, filing deadlines coming up…"
+            placeholder="Tell us what you’d like help with, and any deadlines we should know about."
             rows={5}
             maxLength={4000}
           />
@@ -286,8 +285,7 @@ export const QuoteForm = () => {
       <div className="rule-hairline mt-8" />
       <div className="mt-6 flex flex-col-reverse gap-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="max-w-[46ch] text-[11.5px] leading-relaxed text-muted-foreground/70">
-          We use your details only to prepare your quote. No documents are requested until the
-          engagement is signed.
+          No statements or account logins needed at this stage.
         </p>
         <Button type="submit" className="btn-glow gap-2 sm:min-w-[190px]" disabled={submitting}>
           {submitting ? (
@@ -297,7 +295,7 @@ export const QuoteForm = () => {
             </>
           ) : (
             <>
-              Request my quote
+              Get a quote
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </>
           )}

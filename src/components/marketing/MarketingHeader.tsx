@@ -36,7 +36,7 @@ export const MarketingHeader = () => {
       className={cn(
         "sticky top-0 z-50 transition-colors duration-300",
         scrolled
-          ? "border-b border-white/[0.07] bg-[hsl(232_24%_5%_/_0.82)] backdrop-blur-xl"
+          ? "border-b border-border/60 bg-background/90 backdrop-blur-xl"
           : "border-b border-transparent",
       )}
     >
@@ -49,13 +49,13 @@ export const MarketingHeader = () => {
           <img src={mizanMark} alt="" className="h-[72px] w-auto shrink-0 self-center object-contain" />
           <span className="flex flex-col leading-none">
             <span className="text-[19px] font-medium tracking-[-0.01em] text-foreground">Mizan</span>
-            <span className="mt-1.5 text-[11.5px] uppercase tracking-[0.24em] text-muted-foreground/80">
+            <span className="mt-1.5 text-[11.5px] tracking-normal text-muted-foreground/80">
               Bookkeeping
             </span>
           </span>
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
           {NAV.map((item) => (
             <NavLink
               key={item.to}
@@ -75,22 +75,22 @@ export const MarketingHeader = () => {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-0.5 md:flex lg:gap-2">
+        <div className="hidden items-center gap-0.5 lg:flex lg:gap-2">
           <LoginLink
             role="bookkeeper"
             className="whitespace-nowrap rounded-lg px-2 py-2 text-[12.5px] lg:px-3 text-muted-foreground/75 transition-colors duration-150 hover:text-foreground"
           >
-            Bookkeeper login
+            Bookkeeper Login
           </LoginLink>
           <LoginLink
             role="client"
             className="whitespace-nowrap rounded-lg px-2 py-2 text-[13.5px] text-muted-foreground lg:px-3.5 transition-colors duration-150 hover:text-foreground"
           >
-            Client login
+            Client Login
           </LoginLink>
           <Link
             to="/quote"
-            className="whitespace-nowrap btn-glow inline-flex items-center rounded-full bg-primary px-4 py-2.5 text-[13.5px] font-medium text-primary-foreground"
+            className="whitespace-nowrap marketing-cta inline-flex items-center rounded-full bg-primary px-4 py-2.5 text-[13.5px] font-medium text-primary-foreground"
           >
             Get a quote
           </Link>
@@ -102,14 +102,14 @@ export const MarketingHeader = () => {
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-label={open ? "Close menu" : "Open menu"}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/[0.08] text-foreground/80 md:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/[0.08] text-foreground/80 lg:hidden"
         >
           {open ? <X className="h-4.5 w-4.5 h-[18px] w-[18px]" /> : <Menu className="h-[18px] w-[18px]" />}
         </button>
       </div>
 
       {open && (
-        <div className="border-t border-white/[0.07] bg-[hsl(232_24%_5%_/_0.97)] px-5 pb-6 pt-2 backdrop-blur-xl md:hidden">
+        <div className="border-t border-border/60 bg-background/95 px-5 pb-6 pt-2 backdrop-blur-xl lg:hidden">
           <nav aria-label="Mobile" className="flex flex-col">
             {NAV.map((item) => (
               <NavLink
@@ -127,10 +127,10 @@ export const MarketingHeader = () => {
               </NavLink>
             ))}
             <LoginLink role="client" className="border-b border-white/[0.05] py-3.5 text-left text-[15px] text-muted-foreground">
-              Client login
+              Client Login
             </LoginLink>
             <LoginLink role="bookkeeper" className="border-b border-white/[0.05] py-3.5 text-left text-[15px] text-muted-foreground/80">
-              Bookkeeper login
+              Bookkeeper Login
             </LoginLink>
 
           </nav>

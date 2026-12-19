@@ -8,7 +8,7 @@ import { SmoothScroll } from "./experience/SmoothScroll";
 
 const COLUMNS: { heading: string; links: { to?: string; role?: LoginRole; label: string }[] }[] = [
   {
-    heading: "Firm",
+    heading: "Mizan",
     links: [
       { to: "/", label: "Home" },
       { to: "/services", label: "Services" },
@@ -16,11 +16,11 @@ const COLUMNS: { heading: string; links: { to?: string; role?: LoginRole; label:
     ],
   },
   {
-    heading: "Engage",
+    heading: "Get in touch",
     links: [
       { to: "/quote", label: "Request a quote" },
-      { role: "client", label: "Client login" },
-      { role: "bookkeeper", label: "Bookkeeper login" },
+      { role: "client", label: "Client Login" },
+      { role: "bookkeeper", label: "Bookkeeper Login" },
     ],
   },
 
@@ -36,8 +36,8 @@ export const MarketingFooter = () => (
             <span className="text-[15px] font-medium tracking-[-0.01em] text-foreground">Mizan</span>
           </div>
           <p className="mt-4 text-[13.5px] leading-relaxed text-muted-foreground">
-            Accountant-grade bookkeeping, reconciliation and financial reporting for small
-            businesses. Every engagement ties to source documents — no estimates, no plugs.
+            Monthly bookkeeping for small businesses.
+            Clear records, useful reports and one flat monthly fee.
           </p>
           <p className="mt-5 text-[12px] leading-relaxed text-muted-foreground/70">
             Philadelphia, Pennsylvania · Serving clients nationwide
@@ -86,7 +86,7 @@ export const MarketingFooter = () => (
 
 /** Shared chrome for every public marketing route. */
 export const MarketingShell = ({ children }: { children: ReactNode }) => (
-  <div className="relative min-h-screen overflow-x-clip futuristic-bg">
+  <div className="mizan-public relative min-h-screen overflow-x-clip futuristic-bg">
     <SmoothScroll />
     <ParallaxField />
     <div className="light-beam light-beam-left opacity-40" />

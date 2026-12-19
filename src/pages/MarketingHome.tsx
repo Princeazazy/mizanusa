@@ -23,49 +23,49 @@ import { RevealText, listItem, listParent } from "@/components/marketing/experie
 const PILLARS = [
   {
     icon: ScrollText,
-    title: "Source-document bookkeeping",
-    body: "Every entry traces to a bank statement, card statement or vendor invoice. Nothing is estimated and nothing is plugged to make a total agree.",
+    title: "Every number has a record",
+    body: "We work from your statements, invoices and receipts. You can see where each number came from.",
   },
   {
     icon: Scale,
-    title: "Reconciliation you can defend",
-    body: "Each period closes with a tie-out schedule: beginning balance, cleared activity, ending balance, and an explanation for every variance.",
+    title: "Accounts that add up",
+    body: "We check your books against your bank and card statements, and flag anything that needs a closer look.",
   },
   {
     icon: FileSpreadsheet,
-    title: "Accountant-ready statements",
-    body: "Profit & loss, balance sheet and cash flow prepared to the format your accountant or lender already expects — no reformatting on their end.",
+    title: "Reports you can use",
+    body: "See what you earned, what you spent and where your cash went. Share the details with your accountant when you need to.",
   },
 ];
 
 const SERVICE_SUMMARY = [
-  { name: "Monthly bookkeeping", detail: "Coding, classification, chart of accounts upkeep" },
-  { name: "Bank & card reconciliation", detail: "Statement-level tie-out with variance notes" },
+  { name: "Monthly bookkeeping", detail: "Your income and expenses, organised" },
+  { name: "Bank & card reconciliation", detail: "Your books checked against your statements" },
   { name: "Financial statements", detail: "P&L, balance sheet, cash flow" },
-  { name: "Catch-up & clean-up", detail: "Back periods rebuilt from statements" },
-  { name: "Accountant hand-off", detail: "Year-end package and workpapers" },
+  { name: "Catch-up & clean-up", detail: "Get overdue books back on track" },
+  { name: "Accountant hand-off", detail: "An organised handover for tax time" },
 ];
 
 const PROCESS = [
   {
     step: "01",
-    title: "Scoping call",
-    body: "We look at how many accounts you run, how far behind the books are, and what your accountant needs at year end. You get a fixed monthly quote — no hourly surprises.",
+    title: "Tell us about your business",
+    body: "We’ll ask about your accounts, your current books and what you need. Then we’ll agree on a flat monthly price.",
   },
   {
     step: "02",
-    title: "Baseline build",
-    body: "We pull statements for the open periods, set a proper chart of accounts for your industry, and reconstruct the ledger from the documents themselves.",
+    title: "Get the books in order",
+    body: "We gather your statements, set up your accounts and work through any unfinished months.",
   },
   {
     step: "03",
     title: "Monthly close",
-    body: "Each month closes on a schedule: transactions coded, accounts reconciled, statements issued, open questions listed in plain English.",
+    body: "We categorise transactions, reconcile your accounts and prepare your monthly reports. If we have a question, we ask.",
   },
   {
     step: "04",
-    title: "Portal & hand-off",
-    body: "Your workbook lives in a private portal. Everything is exportable to Excel, PowerPoint or print for your accountant, lender or partners.",
+    title: "Keep everything in reach",
+    body: "Find your books and reports in your private portal. Download them whenever your accountant or business needs them.",
   },
 ];
 
@@ -79,37 +79,37 @@ const MarketingHome = () => (
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         >
-          <h1 className="headline-editorial text-[38px] text-foreground sm:text-[54px] lg:text-[60px]">
-            Books that tie to the
-            <span className="text-sheen"> statement</span>, every month.
+          <h1 className="headline-editorial text-[42px] text-foreground sm:text-[60px] lg:text-[68px]">
+            Your business is busy.
+            <span className="block text-foreground/65">Leave the books to us.</span>
           </h1>
 
           <p className="mt-6 max-w-[54ch] text-[15.5px] leading-relaxed text-muted-foreground sm:text-[17px]">
-            Mizan builds and maintains small-business books from source documents, reconciles them
-            to the penny, and issues financial statements your accountant can file from directly.
+            Monthly bookkeeping for small businesses. We organise your transactions, reconcile your
+            accounts and keep your reports ready — for one flat monthly fee.
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <Link
               to="/quote"
-              className="btn-glow inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-[14px] font-medium text-primary-foreground"
+              className="marketing-cta inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-[14px] font-medium text-primary-foreground"
             >
               Get a quote
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
               to="/services"
-              className="inline-flex items-center gap-2 rounded-full border border-white/[0.1] px-5 py-3 text-[14px] text-foreground/90 transition-colors duration-150 hover:border-white/20"
+              className="inline-flex items-center gap-2 rounded-full marketing-secondary border border-border px-5 py-3 text-[14px] text-foreground/90 transition-colors duration-150 hover:border-white/20"
             >
-              What we do
+              Explore our services
             </Link>
           </div>
 
           <dl className="mt-12 grid max-w-[520px] grid-cols-1 gap-5 sm:grid-cols-3 sm:gap-6">
             {[
-              { k: "Close cadence", v: "Monthly" },
-              { k: "Reconciliation", v: "To the cent" },
-              { k: "Quote structure", v: "Fixed fee" },
+              { k: "Bookkeeping", v: "Every month" },
+              { k: "Your reports", v: "In your portal" },
+              { k: "Pricing", v: "Flat monthly fee" },
             ].map((s) => (
               <div key={s.k} className="min-w-0">
                 <dt className="text-[12px] text-muted-foreground">{s.k}</dt>
@@ -129,8 +129,8 @@ const MarketingHome = () => (
       id="evidence-standard"
       className="evidence-section py-16 sm:py-16"
       eyebrow="The standard"
-      title="Bookkeeping held to an accountant’s evidence standard."
-      lede="Most small-business books fall apart under review because the numbers were never tied to anything. We work the other way round: the documents come first."
+      title="Good books start with the details."
+      lede="Behind each report is the work that matters: accurate records, checked balances and questions answered."
     >
       <div className="mt-12 grid grid-cols-1 items-center gap-12 lg:grid-cols-[0.78fr_1.22fr] lg:gap-10">
         <motion.ul
@@ -161,8 +161,8 @@ const MarketingHome = () => (
     {/* ============================= Showcase ============================= */}
     <Section
       eyebrow="Inside the portal"
-      title="You see the same reporting we do."
-      lede="Clients get a private workbook with reconciled registers, categorised detail and full statements — not a PDF dropped in an inbox once a quarter."
+      title="Your books. Not a black box."
+      lede="Your private portal puts your transactions and financial statements in one place. See the detail, choose a period and download what you need."
     >
       <PortalPreview />
 
@@ -170,18 +170,18 @@ const MarketingHome = () => (
         {[
           {
             icon: BookOpen,
-            title: "Chart of accounts coding",
-            body: "Industry-appropriate account structure applied line by line, so reports actually mean something.",
+            title: "Organised for your business",
+            body: "Income and expenses grouped into the right accounts, with the detail behind every total.",
           },
           {
             icon: ShieldCheck,
-            title: "Exportable everywhere",
-            body: "Excel workpapers, a branded PowerPoint summary and print-clean statements, on demand.",
+            title: "Ready to share",
+            body: "Download Excel files, presentations or print-ready reports for your accountant and partners.",
           },
           {
             icon: Lock,
-            title: "Separate client access",
-            body: "Read-only portal logins scoped to a single engagement. Clients never see another client’s data.",
+            title: "Private to your business",
+            body: "Your login gives you access to your own records — not anyone else’s.",
           },
         ].map((f) => (
           <TiltCard key={f.title} max={3} className="surface-panel-flat h-full overflow-hidden p-6">
@@ -198,8 +198,8 @@ const MarketingHome = () => (
     {/* ============================= Services digest ============================= */}
     <Section
       eyebrow="Engagements"
-      title="Five things, done properly."
-      lede="We deliberately don’t sell tax prep, audit or advisory. Bookkeeping and reporting is the whole practice."
+      title="The everyday work, handled."
+      lede="From the monthly routine to a backlog that needs attention, we focus on keeping your books in order."
     >
       <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-[1fr_0.85fr] lg:gap-16">
         <motion.ul
@@ -236,7 +236,7 @@ const MarketingHome = () => (
               to="/services"
               className="inline-flex items-center gap-2 text-[13.5px] text-primary transition-opacity duration-150 hover:opacity-80"
             >
-              Full scope and deliverables
+              See what’s included
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </motion.li>
@@ -246,11 +246,11 @@ const MarketingHome = () => (
           <span className="text-[14px] font-medium text-foreground">What you get every month</span>
           <ul className="mt-6 space-y-4">
             {[
-              "Coded and classified transaction register",
-              "Reconciliation tie-out for each account",
+              "Your transactions, categorised",
+              "Reconciled bank and card accounts",
               "Profit & loss, balance sheet, cash flow",
-              "A short written list of open questions",
-              "Excel and print exports of everything",
+              "Any questions that need your input",
+              "Downloadable and print-ready reports",
             ].map((item) => (
               <li key={item} className="flex items-start gap-3">
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
@@ -263,7 +263,7 @@ const MarketingHome = () => (
             to="/quote"
             className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-4 py-3 text-[13.5px] font-medium text-primary-foreground"
           >
-            Request a fixed quote
+            Get a quote
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
@@ -271,7 +271,7 @@ const MarketingHome = () => (
     </Section>
 
     {/* ============================= Process ============================= */}
-    <Section eyebrow="How it runs" title="Four steps from messy to closed.">
+    <Section eyebrow="How it runs" title="Here’s how we get started.">
       <div className="relative mt-14">
         <DepthAccents
           accents={[
@@ -283,7 +283,7 @@ const MarketingHome = () => (
         <PerspectiveShowcase restTiltX={6} restTiltY={-3}>
           <div className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-white/[0.06] bg-white/[0.05] sm:grid-cols-2 lg:grid-cols-4">
             {PROCESS.map((p) => (
-              <div key={p.step} className="bg-[hsl(231_20%_8%)] p-7">
+              <div key={p.step} className="bg-card p-7">
                 <span className="stat-display text-[13px] text-primary">{p.step}</span>
                 <h3 className="headline-editorial mt-5 text-[17px] text-foreground">{p.title}</h3>
                 <p className="mt-3 text-[13px] leading-relaxed text-muted-foreground">{p.body}</p>
@@ -303,25 +303,25 @@ const MarketingHome = () => (
         />
         <div className="relative mx-auto max-w-[58ch]">
           <h2 className="headline-editorial text-[30px] text-foreground sm:text-[42px]">
-            <RevealText>Tell us where the books stand. We’ll quote it.</RevealText>
+            <RevealText>Let’s take bookkeeping off your list.</RevealText>
           </h2>
           <p className="mt-5 text-[15px] leading-relaxed text-muted-foreground">
-            Five minutes of detail is enough for a real scope and a fixed monthly fee — usually back
-            within one business day.
+            Tell us a little about your business and your books. We’ll work out what you need
+            and give you a flat monthly quote.
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
             <Link
               to="/quote"
-              className="btn-glow inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-[14px] font-medium text-primary-foreground"
+              className="marketing-cta inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-[14px] font-medium text-primary-foreground"
             >
               Get a quote
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
               to="/about"
-              className="inline-flex items-center rounded-full border border-white/[0.1] px-5 py-3 text-[14px] text-foreground/90 hover:border-white/20"
+              className="inline-flex items-center rounded-full marketing-secondary border border-border px-5 py-3 text-[14px] text-foreground/90 hover:border-white/20"
             >
-              About the firm
+              Meet Mizan
             </Link>
           </div>
         </div>

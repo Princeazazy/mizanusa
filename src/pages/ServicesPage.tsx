@@ -9,7 +9,7 @@ const SERVICES = [
     id: "monthly",
     name: "Monthly bookkeeping",
     summary:
-      "Ongoing coding and classification of every bank and card transaction against a chart of accounts built for your industry.",
+      "We keep your income and expenses organised, using accounts that make sense for your business.",
     includes: [
       "Transaction-level coding with account numbers",
       "Chart of accounts design and upkeep",
@@ -17,13 +17,13 @@ const SERVICES = [
       "Inter-account transfers isolated so they never inflate revenue",
       "Written list of items needing your input",
     ],
-    deliverable: "Coded transaction register + open-items memo",
+    deliverable: "Categorised transactions and a list of questions",
   },
   {
     id: "reconciliation",
     name: "Bank & credit card reconciliation",
     summary:
-      "Every account is tied out to its statement: beginning balance, cleared activity, ending balance, and a note for each variance.",
+      "We check your books against each bank and card statement, so missing transactions and differences don’t go unnoticed.",
     includes: [
       "Statement-to-ledger tie-out per account",
       "Outstanding and uncleared item schedules",
@@ -37,7 +37,7 @@ const SERVICES = [
     id: "statements",
     name: "Financial statements",
     summary:
-      "Profit & loss, balance sheet and cash flow prepared in a conventional accountant format, from reconciled data only.",
+      "Clear profit & loss, balance sheet and cash flow reports, prepared from your reconciled books.",
     includes: [
       "Profit & loss with subtotals by account group",
       "Balance sheet that ties to reconciled cash",
@@ -45,13 +45,13 @@ const SERVICES = [
       "Comparative and period-to-date presentations",
       "Print-clean and Excel versions of each statement",
     ],
-    deliverable: "Statement package (P&L, BS, CF)",
+    deliverable: "Profit & loss, balance sheet and cash flow",
   },
   {
     id: "catchup",
     name: "Catch-up & clean-up",
     summary:
-      "Back periods rebuilt from statements when books were never set up, abandoned, or left in an unusable state.",
+      "A few months behind, or starting from scratch? We work through past statements and put your records back in order.",
     includes: [
       "Rebuild from bank and card statements",
       "Correction of miscoded prior entries",
@@ -59,13 +59,13 @@ const SERVICES = [
       "Period-by-period reconciliation to close the gap",
       "Summary of what was found and corrected",
     ],
-    deliverable: "Closed prior periods + findings summary",
+    deliverable: "Completed past periods and a summary of corrections",
   },
   {
     id: "handoff",
     name: "Year-end accountant hand-off",
     summary:
-      "A packaged year so your accountant or lender can work from it directly instead of asking you for the same files twice.",
+      "Your year’s records, reports and supporting detail brought together for your accountant.",
     includes: [
       "Full-year workpaper workbook",
       "Trial balance and account detail",
@@ -88,8 +88,8 @@ const ServicesPage = () => (
   <MarketingShell>
     <Section
       eyebrow="Services"
-      title="What a Mizan engagement actually covers."
-      lede="Scope is written down before we start, so you know exactly which deliverables land each month and which things sit outside the engagement."
+      title="Bookkeeping that fits your business."
+      lede="Monthly support, catch-up work and reports for tax time. We agree on what’s included and the price before we start."
       className="pb-6"
     />
 
@@ -116,7 +116,7 @@ const ServicesPage = () => (
               </p>
               <div className="rule-hairline mt-7" />
               <div className="mt-4">
-                <span className="eyebrow-label">Deliverable</span>
+                <span className="eyebrow-label">What you receive</span>
                 <p className="mt-2 text-[13.5px] leading-relaxed text-foreground/85">
                   {s.deliverable}
                 </p>
@@ -144,12 +144,12 @@ const ServicesPage = () => (
 
     <Section
       eyebrow="Boundaries"
-      title="What we don’t do."
-      lede="Being explicit here protects you. These services need a different licence, a different insurer, or simply a different specialist — we’ll refer you rather than improvise."
+      title="Where our work stops."
+      lede="We focus on bookkeeping and financial reporting. The following services aren’t part of our work."
     >
       <ul className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-white/[0.06] bg-white/[0.05] sm:grid-cols-2">
         {NOT_INCLUDED.map((item) => (
-          <li key={item} className="bg-[hsl(231_20%_8%)] px-6 py-5 text-[13.5px] text-muted-foreground">
+          <li key={item} className="bg-card px-6 py-5 text-[13.5px] text-muted-foreground">
             {item}
           </li>
         ))}
@@ -163,13 +163,13 @@ const ServicesPage = () => (
             Not sure which of these you need?
           </h2>
           <p className="mt-3 max-w-[52ch] text-[14px] leading-relaxed text-muted-foreground">
-            Describe your situation and we’ll tell you what’s actually required — including if it’s
-            less than you expected.
+            Tell us about your business. We’ll help you decide what support you need
+            and put together a quote.
           </p>
         </div>
         <Link
           to="/quote"
-          className="btn-glow inline-flex shrink-0 items-center gap-2 rounded-full bg-primary px-5 py-3 text-[14px] font-medium text-primary-foreground"
+          className="marketing-cta inline-flex shrink-0 items-center gap-2 rounded-full bg-primary px-5 py-3 text-[14px] font-medium text-primary-foreground"
         >
           Get a quote
           <ArrowRight className="h-4 w-4" aria-hidden="true" />

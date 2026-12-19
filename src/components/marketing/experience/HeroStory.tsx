@@ -103,12 +103,12 @@ export const HeroStory = ({ copy }: { copy: ReactNode }) => {
   return (
     <section ref={section} className="hero-story relative isolate lg:min-h-[max(640px,calc(100svh-88px))]">
       <div className="mx-auto grid max-w-[1320px] grid-cols-1 items-center gap-6 px-5 pb-14 pt-6 sm:px-8 sm:pt-10 lg:min-h-[max(640px,calc(100svh-88px))] lg:grid-cols-[0.9fr_1.1fr] lg:gap-2 lg:py-12">
-        <div className="relative z-10 order-2 min-w-0 lg:order-1">{copy}</div>
+        <div className="relative z-10 order-1 min-w-0">{copy}</div>
         <div
           ref={stage}
           data-testid="hero-stage"
           data-ready={ready || !use3D ? "true" : "false"}
-          className="hero-stage relative order-1 mx-auto aspect-[1/0.95] w-full max-w-[760px] cursor-grab lg:order-2 lg:max-h-[780px]"
+          className="hero-stage relative order-2 mx-auto aspect-[1/0.95] w-full max-w-[480px] cursor-grab lg:max-h-[780px] lg:max-w-[760px]"
         >
           <div className="marketing-scene-layer">
           <div
