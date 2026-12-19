@@ -109,7 +109,7 @@ const MarketingHome = () => (
         <div className="price-ticket" data-testid="price-ticket">
           <span className="eyebrow">Flat monthly fee</span>
           <div className="mt-3 text-[30px] font-semibold leading-none tracking-[-0.03em] sm:text-[34px]">
-            From <span className="num">$[PRICE]</span>/mo
+            From <span className="num">$200</span>/mo
           </div>
           <p className="mt-3 text-[14px] t-quiet">No hourly billing. No surprises.</p>
         </div>
@@ -223,7 +223,7 @@ const MarketingHome = () => (
             <span className="eyebrow">Monthly bookkeeping</span>
             <div className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <span className="text-[clamp(52px,9vw,96px)] font-bold leading-[0.95] tracking-[-0.04em] t-green">
-                From <span className="num">$[PRICE]</span>
+                From <span className="num">$200</span>
               </span>
               <span className="text-[18px] text-muted-foreground">/month</span>
             </div>
