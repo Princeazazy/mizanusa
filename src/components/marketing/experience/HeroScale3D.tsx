@@ -178,7 +178,7 @@ const Scale = ({ storyRef, onReady }: { storyRef: MutableRefObject<StoryState>; 
   const sweep = useRef<PointLight>(null);
   const shown = useRef(0);
   const sim = useRef({ angle: PARAMS.startTilt, vel: 0, yaw: 0, p: storyRef.current.progress, pulse: 1, fired: false, frames: 0 });
-  const { camera, size } = useThree();
+  const { camera, size, gl } = useThree();
   const look = useMemo(() => new Vector3(), []);
 
   useFrame(({ clock }, rawDt) => {
@@ -189,6 +189,7 @@ const Scale = ({ storyRef, onReady }: { storyRef: MutableRefObject<StoryState>; 
 
     // Damp displayed progress toward the scroll target so jumps animate, never break.
     st.p = MathUtils.damp(st.p, s.progress, 4, dt);
+    gl.domElement.dataset.storyProgress = st.p.toFixed(3);
     shown.current = st.p;
     const balance = smooth(0.05, 0.72, st.p);
 
@@ -220,18 +221,18 @@ const Scale = ({ storyRef, onReady }: { storyRef: MutableRefObject<StoryState>; 
     // Slow light sweep across the gold.
     if (sweep.current) sweep.current.position.set(Math.sin(t * 0.35) * 4.5, 3.4, 2.4 + Math.cos(t * 0.35));
 
-    // Camera: drift + parallax + push-in toward the needle.
+    // Keep the complete scale and falling sheets framed throughout the scroll story.
     const push = smooth(0.74, 1, st.p);
     const [cx, cy, cz] = PARAMS.camera.pos;
     const tx = cx + Math.sin(t * 0.12) * 0.18 + s.px * 0.25;
-    const ty = cy + Math.cos(t * 0.1) * 0.08 - s.py * 0.2 + push * 0.7;
-    // Keep both pans inside the transparent fade at every aspect ratio.
-    const fitZ = 2.75 / (Math.tan(PARAMS.camera.fov * Math.PI / 360) * (size.width / Math.max(1, size.height)));
-    const tz = Math.max(cz, fitZ) - push * PARAMS.camera.pushIn;
+    const ty = cy + Math.cos(t * 0.1) * 0.04 - s.py * 0.08;
+    const tanFov = Math.tan(PARAMS.camera.fov * Math.PI / 360);
+    const fitZ = Math.max(2.6 / (tanFov * (size.width / Math.max(1, size.height))), 2.35 / tanFov);
+    const tz = Math.max(cz - push * 0.5, fitZ);
     camera.position.x = MathUtils.damp(camera.position.x, tx, 3, dt);
     camera.position.y = MathUtils.damp(camera.position.y, ty, 3, dt);
     camera.position.z = MathUtils.damp(camera.position.z, tz, 3, dt);
-    look.set(0, 1.45 + push * 1.05, 0);
+    look.set(0, 1.85, 0);
     camera.lookAt(look);
 
     if (st.frames < 4 && ++st.frames === 4) onReady();

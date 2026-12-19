@@ -17,7 +17,7 @@ const hasWebGL = () => {
 /**
  * Normal-flow hero inside the ink "stage card": copy is readable and clickable on first paint; the 3D balance
  * loads lazily behind a poster and crossfades in once it has rendered.
- * The "books tie" story plays while visible, without pinning content over later sections.
+ * Scroll drives the "books tie" story inside a bounded sticky scene track.
  */
 export const HeroStory = ({
   copy,
@@ -35,52 +35,42 @@ export const HeroStory = ({
 }) => {
   const prefs = useMotionPrefs();
   const section = useRef<HTMLElement>(null);
+  const track = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const story = useRef(createStory(prefs.reduced ? 1 : 0));
   const [ready, setReady] = useState(false);
   const [webgl] = useState(() => typeof window !== "undefined" && hasWebGL());
   const use3D = webgl && !prefs.reduced;
 
-  // Play the complete balancing story in view, not as the stage scrolls away.
+  // Only the scale stays in view within its own track; later sections stay in normal flow.
   useEffect(() => {
     if (prefs.reduced) {
       story.current.progress = 1;
       return;
     }
     const el = stage.current;
-    if (!el || !ready || !use3D) return;
-    let visible = false;
-    let frame = 0;
-    let previous = 0;
-    let elapsed = 0;
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting && entry.intersectionRatio >= 0.45;
-      if (!visible) elapsed = 0;
-    }, { threshold: [0, 0.45] });
-    observer.observe(el);
-    const tick = (now: number) => {
-      const dt = previous ? Math.min((now - previous) / 1000, 0.05) : 0;
-      previous = now;
-      if (visible && !document.hidden) {
-        elapsed += dt;
-        // Initial reveal, a deliberate balance, a level hold, then a gentle reset.
-        const cycle = elapsed % 7;
-        const progress = cycle < 0.7 ? 0
-          : cycle < 3 ? (cycle - 0.7) / 2.3
-          : cycle < 5 ? 1
-          : 1 - (cycle - 5) / 2;
-        story.current.progress = progress;
-        el.dataset.balanceProgress = progress.toFixed(3);
-        el.dataset.balancePhase = cycle < 0.7 ? "reveal" : cycle < 3 ? "balancing" : cycle < 5 ? "balanced" : "reset";
-      }
-      frame = requestAnimationFrame(tick);
+    const rail = track.current;
+    if (!el || !rail) return;
+    const update = () => {
+      const top = parseFloat(getComputedStyle(el).top) || 104;
+      const distance = Math.max(1, rail.offsetHeight - el.offsetHeight);
+      const progress = Math.max(0, Math.min(1, (top - rail.getBoundingClientRect().top) / distance));
+      story.current.progress = progress;
+      el.dataset.balanceProgress = progress.toFixed(3);
+      el.style.setProperty("--poster-tilt", `${-8 * (1 - progress)}deg`);
     };
-    frame = requestAnimationFrame(tick);
+    const observer = new ResizeObserver(update);
+    observer.observe(rail);
+    observer.observe(el);
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
     return () => {
       observer.disconnect();
-      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
     };
-  }, [prefs.reduced, ready, use3D]);
+  }, [prefs.reduced]);
 
   // Cursor parallax + drag yaw (mouse only, so touch scrolling is never trapped).
   useEffect(() => {
@@ -132,11 +122,12 @@ export const HeroStory = ({
       <div className="stage-card paper-dark">
         <div className="stage-grid">
         <div className="stage-copy relative z-10 min-w-0">{copy}</div>
+        <div ref={track} data-testid="hero-scale-track" className="hero-scale-track">
         <div
           ref={stage}
           data-testid="hero-stage"
           data-ready={ready || !use3D ? "true" : "false"}
-          className="hero-stage stage-scene relative mx-auto aspect-[1/0.95] w-full max-w-[400px] cursor-grab lg:max-w-[620px]"
+          className="hero-stage stage-scene mx-auto w-full max-w-[620px] cursor-grab"
         >
           <div className="marketing-scene-layer">
           <div
@@ -160,6 +151,7 @@ export const HeroStory = ({
             </div>
           )}
           </div>
+        </div>
         </div>
         {ticket && <div className="stage-ticket relative z-10">{ticket}</div>}
         </div>

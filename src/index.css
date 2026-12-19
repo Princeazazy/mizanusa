@@ -1255,6 +1255,32 @@
     gap: 28px;
     padding: 40px 24px 40px;
   }
+  .theme-paper .hero-scale-track {
+    --scale-height: min(420px, calc(100svh - 150px));
+    position: relative;
+    height: calc(var(--scale-height) + clamp(320px, 55svh, 560px));
+    min-width: 0;
+  }
+  .theme-paper .hero-story .stage-card { overflow: clip; }
+  .theme-paper .hero-stage {
+    position: sticky;
+    top: 104px;
+    height: var(--scale-height);
+  }
+  .theme-paper .hero-stage .marketing-scene-layer {
+    inset: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .theme-paper .hero-stage .mz-float { animation: none; }
+  .theme-paper .hero-stage .mz-rock {
+    animation: none;
+    transform: rotate(var(--poster-tilt, 0deg));
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .theme-paper .hero-scale-track { height: var(--scale-height); }
+    .theme-paper .hero-stage { position: relative; top: 0; }
+  }
   @media (min-width: 1024px) {
     .theme-paper .stage-grid {
       display: grid;
@@ -1266,7 +1292,7 @@
       padding: 72px 64px 56px;
     }
     .theme-paper .stage-copy { grid-area: copy; }
-    .theme-paper .stage-scene { grid-area: scene; align-self: center; }
+    .theme-paper .hero-scale-track { grid-area: scene; }
     .theme-paper .stage-ticket { grid-area: ticket; }
   }
   .theme-paper .price-ticket {

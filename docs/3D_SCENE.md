@@ -27,10 +27,11 @@ Transparency: `alpha: true`, `premultipliedAlpha: true`, clear colour alpha 0, n
 
 Performance: DPR `[1, 2]` desktop / `[1, 1.5]` mobile, `AdaptiveDpr`, frameloop set to `never` when offscreen (IntersectionObserver), three/R3F and GSAP are lazy chunks.
 
-### In-view balance story
-`HeroStory` writes `story.progress` (0→1) from a visibility-gated animation clock:
-- All viewport sizes: no pin and no scroll-driven balance. Once the scene is ready and at least 45% of the stage is visible, the seven-second loop holds the initial tilt for 0.7 seconds, balances over 2.3 seconds, holds level for two seconds, and gently resets over two seconds.
-- Playback pauses offscreen and in hidden browser tabs; returning to the stage restarts the sequence. The hero grows with its copy rather than imposing a fixed height.
+### Scroll-controlled balance story
+`HeroStory` writes `story.progress` (0→1) from the dedicated scene track's scroll position:
+- The scale is CSS-sticky 104px below the viewport top only within its own track, which reserves the scene height plus 320–560px of scroll travel. Progress advances while the entire scene remains in view, reverses when scrolling back, and holds when scrolling stops. There is no autoplay loop.
+- Whole sections are never pinned. The stage card uses `overflow: clip` so it does not become a sticky-blocking scroll container. Later sections remain in normal flow.
+- The hero scene uses an unmasked canvas with width-and-height camera fitting; its subtle push-in never exceeds the fit distance and never targets a needle-only close-up.
 - Reduced motion: no 3D, poster only, progress fixed at 1.
 
 The scene damps toward the target (`MathUtils.damp`, λ=4), so jumps/fast scrolls animate and the end state is always reached. Timeline (in progress units): sheets fall 0.06–0.68 (staggered 0.12), beam levels 0.05–0.72, teal pulse fires once at 0.74 (re-arms below 0.6), camera push-in toward the needle 0.74–1. The section after the hero (`.handoff-sheet`) follows it in normal flow without negative margins or overlay transitions.
