@@ -17,7 +17,7 @@ const hasWebGL = () => {
 /**
  * Normal-flow hero inside the ink "stage card": copy is readable and clickable on first paint; the 3D balance
  * loads lazily behind a poster and crossfades in once it has rendered.
- * Scroll drives the "books tie" story without pinning content over later sections.
+ * The "books tie" story plays while visible, without pinning content over later sections.
  */
 export const HeroStory = ({
   copy,
@@ -41,32 +41,46 @@ export const HeroStory = ({
   const [webgl] = useState(() => typeof window !== "undefined" && hasWebGL());
   const use3D = webgl && !prefs.reduced;
 
-  // Scroll story.
+  // Play the complete balancing story in view, not as the stage scrolls away.
   useEffect(() => {
     if (prefs.reduced) {
       story.current.progress = 1;
       return;
     }
-    let kill = () => {};
-    let cancelled = false;
-    Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(([{ gsap }, { ScrollTrigger }]) => {
-      if (cancelled || !section.current) return;
-      gsap.registerPlugin(ScrollTrigger);
-      const st = ScrollTrigger.create({
-        trigger: section.current,
-        start: "top top",
-        end: "bottom top",
-        invalidateOnRefresh: true,
-        onUpdate: (self) => (story.current.progress = Math.min(1, self.progress * 1.4)),
-      });
-      story.current.progress = st.progress;
-      kill = () => st.kill();
-    });
-    return () => {
-      cancelled = true;
-      kill();
+    const el = stage.current;
+    if (!el || !ready || !use3D) return;
+    let visible = false;
+    let frame = 0;
+    let previous = 0;
+    let elapsed = 0;
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting && entry.intersectionRatio >= 0.45;
+      if (!visible) elapsed = 0;
+    }, { threshold: [0, 0.45] });
+    observer.observe(el);
+    const tick = (now: number) => {
+      const dt = previous ? Math.min((now - previous) / 1000, 0.05) : 0;
+      previous = now;
+      if (visible && !document.hidden) {
+        elapsed += dt;
+        // Initial reveal, a deliberate balance, a level hold, then a gentle reset.
+        const cycle = elapsed % 7;
+        const progress = cycle < 0.7 ? 0
+          : cycle < 3 ? (cycle - 0.7) / 2.3
+          : cycle < 5 ? 1
+          : 1 - (cycle - 5) / 2;
+        story.current.progress = progress;
+        el.dataset.balanceProgress = progress.toFixed(3);
+        el.dataset.balancePhase = cycle < 0.7 ? "reveal" : cycle < 3 ? "balancing" : cycle < 5 ? "balanced" : "reset";
+      }
+      frame = requestAnimationFrame(tick);
     };
-  }, [prefs.reduced, prefs.desktop]);
+    frame = requestAnimationFrame(tick);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [prefs.reduced, ready, use3D]);
 
   // Cursor parallax + drag yaw (mouse only, so touch scrolling is never trapped).
   useEffect(() => {
