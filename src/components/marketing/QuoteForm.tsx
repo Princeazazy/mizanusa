@@ -146,21 +146,22 @@ export const QuoteForm = () => {
   if (done) {
     return (
       <div className="surface-panel p-8 sm:p-10">
-        <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-primary/12 text-primary">
-          <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
+        <span className="eyebrow">
+          <CheckCircle2 className="h-4 w-4 t-green" aria-hidden="true" />
+          Sent
         </span>
-        <h3 className="headline-editorial mt-6 text-[24px] text-foreground sm:text-[28px]">
+        <h3 className="headline-editorial mt-5 text-[28px] sm:text-[34px]">
           Request received
         </h3>
-        <p className="mt-4 max-w-[50ch] text-[14.5px] leading-relaxed text-muted-foreground">
+        <p className="mt-4 max-w-[50ch] text-[17px] leading-relaxed text-muted-foreground">
           Thank you for getting in touch. We’ll review your request and contact you
           about the next steps and your monthly quote.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Button variant="outline" onClick={() => setDone(false)}>
+          <Button variant="outline" className="btn-paper" onClick={() => setDone(false)}>
             Send another request
           </Button>
-          <Button className="gap-2 btn-glow" onClick={() => navigate("/services")}>
+          <Button className="btn-ink" onClick={() => navigate("/services")}>
             See what’s included
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Button>
@@ -170,7 +171,12 @@ export const QuoteForm = () => {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="surface-panel p-6 sm:p-9">
+    <form onSubmit={handleSubmit} noValidate className="surface-panel p-6 sm:p-10">
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
+        <span className="eyebrow">Quote request</span>
+        <span className="font-mono text-[12px] t-quiet">* Required</span>
+      </div>
+      <div className="rule-gold mb-8" />
       {/* Honeypot: hidden from users and assistive tech, irresistible to bots. */}
       <div
         aria-hidden="true"
@@ -243,7 +249,7 @@ export const QuoteForm = () => {
             <SelectTrigger id="q-industry" aria-invalid={!!errors.industry}>
               <SelectValue placeholder="Choose an industry" />
             </SelectTrigger>
-            <SelectContent>
+            <SelectContent className="theme-paper rounded-xl">
               {INDUSTRIES.map((i) => (
                 <SelectItem key={i} value={i}>
                   {i}
@@ -258,7 +264,7 @@ export const QuoteForm = () => {
             <SelectTrigger id="q-situation">
               <SelectValue placeholder="Choose the closest fit" />
             </SelectTrigger>
-            <SelectContent>
+            <SelectContent className="theme-paper rounded-xl">
               {SITUATIONS.map((s) => (
                 <SelectItem key={s} value={s}>
                   {s}
@@ -284,7 +290,7 @@ export const QuoteForm = () => {
 
       <div className="rule-hairline mt-8" />
       <div className="mt-6 flex flex-col-reverse gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="max-w-[46ch] text-[11.5px] leading-relaxed text-muted-foreground/70">
+        <p className="max-w-[46ch] text-[14px] leading-relaxed text-muted-foreground">
           No statements or account logins needed at this stage.
         </p>
         <Button type="submit" className="btn-glow gap-2 sm:min-w-[190px]" disabled={submitting}>
@@ -319,13 +325,13 @@ const Field = ({
   children: React.ReactNode;
 }) => (
   <div className="min-w-0">
-    <Label htmlFor={id} className="text-[12.5px] text-muted-foreground">
+    <Label htmlFor={id}>
       {label}
       {required && <span className="ml-1 text-primary">*</span>}
     </Label>
     <div className="mt-2">{children}</div>
     {error && (
-      <p className="mt-1.5 text-[11.5px] text-destructive" role="alert">
+      <p className="mt-1.5 text-[13px] text-destructive" role="alert">
         {error}
       </p>
     )}

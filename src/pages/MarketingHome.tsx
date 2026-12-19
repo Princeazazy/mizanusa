@@ -1,38 +1,26 @@
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import {
-  ArrowRight,
-  BookOpen,
-  CheckCircle2,
-  FileSpreadsheet,
-  Lock,
-  ScrollText,
-  Scale,
-  ShieldCheck,
-} from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { MarketingShell } from "@/components/marketing/MarketingShell";
 import { Section } from "@/components/marketing/Section";
-import { SectionBoundary } from "@/components/marketing/SectionBoundary";
-import { DepthAccents, PerspectiveShowcase, TiltCard } from "@/components/marketing/depth";
+import { Marquee } from "@/components/marketing/Marquee";
+import { CloseReport } from "@/components/marketing/CloseReport";
+import { Faq } from "@/components/marketing/Faq";
 
 import { HeroStory } from "@/components/marketing/experience/HeroStory";
 import { EvidenceDocs } from "@/components/marketing/experience/EvidenceDocs";
 import { PortalPreview } from "@/components/marketing/experience/PortalPreview";
-import { RevealText, listItem, listParent } from "@/components/marketing/experience/Reveal";
+import { FadeUp } from "@/components/marketing/experience/Reveal";
 
 const PILLARS = [
   {
-    icon: ScrollText,
     title: "Every number has a record",
     body: "We work from your statements, invoices and receipts. You can see where each number came from.",
   },
   {
-    icon: Scale,
     title: "Accounts that add up",
     body: "We check your books against your bank and card statements, and flag anything that needs a closer look.",
   },
   {
-    icon: FileSpreadsheet,
     title: "Reports you can use",
     body: "See what you earned, what you spent and where your cash went. Share the details with your accountant when you need to.",
   },
@@ -69,265 +57,236 @@ const PROCESS = [
   },
 ];
 
+const INCLUDED = [
+  "Your transactions, categorised",
+  "Reconciled bank and card accounts",
+  "Profit & loss, balance sheet, cash flow",
+  "Any questions that need your input",
+  "Downloadable and print-ready reports",
+];
+
+const HERO_PILLS = ["Reconciled every month", "Your own private portal", "CPA-ready at year end"];
+
+const Included = () => (
+  <ul className="space-y-4">
+    {INCLUDED.map((item) => (
+      <li key={item} className="flex items-start gap-3">
+        <Check className="mt-1 h-4 w-4 shrink-0 t-green" aria-hidden="true" />
+        <span className="text-[16px] leading-relaxed text-foreground">{item}</span>
+      </li>
+    ))}
+  </ul>
+);
+
 const MarketingHome = () => (
   <MarketingShell>
-    {/* ============================= Hero ============================= */}
+    {/* ============================= Hero stage card ============================= */}
     <HeroStory
       copy={
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <h1 className="headline-editorial text-[42px] text-foreground sm:text-[60px] lg:text-[68px]">
-            Your business is busy.
-            <span className="block text-foreground/65">Leave the books to us.</span>
+        <FadeUp>
+          <h1 className="display-1">
+            Your business is busy.{" "}
+            <span className="serif-accent block">Leave the books to us.</span>
           </h1>
 
-          <p className="mt-6 max-w-[54ch] text-[15.5px] leading-relaxed text-muted-foreground sm:text-[17px]">
+          <p className="mt-7 max-w-[50ch] text-[17px] leading-relaxed sm:text-[18px]">
             Monthly bookkeeping for small businesses. We organise your transactions, reconcile your
             accounts and keep your reports ready — for one flat monthly fee.
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-3">
-            <Link
-              to="/quote"
-              className="marketing-cta inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-[14px] font-medium text-primary-foreground"
-            >
+            <Link to="/quote" className="btn-white">
               Get a quote
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
-            <Link
-              to="/services"
-              className="inline-flex items-center gap-2 rounded-full marketing-secondary border border-border px-5 py-3 text-[14px] text-foreground/90 transition-colors duration-150 hover:border-white/20"
-            >
+            <Link to="/services" className="btn-line">
               Explore our services
             </Link>
           </div>
-
-          <dl className="mt-12 grid max-w-[520px] grid-cols-1 gap-5 sm:grid-cols-3 sm:gap-6">
-            {[
-              { k: "Bookkeeping", v: "Every month" },
-              { k: "Your reports", v: "In your portal" },
-              { k: "Pricing", v: "Flat monthly fee" },
-            ].map((s) => (
-              <div key={s.k} className="min-w-0">
-                <dt className="text-[12px] text-muted-foreground">{s.k}</dt>
-                <dd className="stat-display mt-1.5 truncate text-[16px] sm:text-[18px]" title={s.v}>
-                  {s.v}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </motion.div>
+        </FadeUp>
+      }
+      ticket={
+        <div className="price-ticket" data-testid="price-ticket">
+          <span className="eyebrow">Flat monthly fee</span>
+          <div className="mt-3 text-[30px] font-semibold leading-none tracking-[-0.03em] sm:text-[34px]">
+            From <span className="num">$[PRICE]</span>/mo
+          </div>
+          <p className="mt-3 text-[14px] t-quiet">No hourly billing. No surprises.</p>
+        </div>
+      }
+      marquee={<Marquee />}
+      below={
+        <ul className="relative z-10 -mt-5 flex flex-wrap justify-center gap-2 px-2">
+          {HERO_PILLS.map((p) => (
+            <li key={p} className="frost-pill">
+              {p}
+            </li>
+          ))}
+        </ul>
       }
     />
 
-    <div className="handoff-sheet">
-    {/* ============================= Pillars ============================= */}
+    {/* ============================= The details ============================= */}
     <Section
       id="evidence-standard"
-      className="evidence-section py-16 sm:py-16"
+      className="evidence-section"
       eyebrow="The standard"
-      title="Good books start with the details."
+      title="Good books start with"
+      accent="the details."
       lede="Behind each report is the work that matters: accurate records, checked balances and questions answered."
     >
-      <div className="mt-12 grid grid-cols-1 items-center gap-12 lg:grid-cols-[0.78fr_1.22fr] lg:gap-10">
-        <motion.ul
-          variants={listParent}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-80px" }}
-          className="order-2 space-y-8 lg:order-1"
-        >
-          {PILLARS.map((p) => (
-            <motion.li key={p.title} variants={listItem} className="flex gap-5">
-              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                <p.icon className="h-[18px] w-[18px]" aria-hidden="true" />
-              </span>
-              <div className="min-w-0">
-                <h3 className="headline-editorial text-[18px] text-foreground">{p.title}</h3>
-                <p className="mt-2.5 text-[13.5px] leading-relaxed text-muted-foreground">{p.body}</p>
-              </div>
-            </motion.li>
-          ))}
-        </motion.ul>
+      <div className="mt-14 grid grid-cols-1 items-center gap-12 lg:grid-cols-[0.78fr_1.22fr] lg:gap-10">
+        <FadeUp className="order-2 lg:order-1">
+          <ul className="border-t border-border">
+            {PILLARS.map((p, i) => (
+              <li key={p.title} className="flex gap-5 border-b border-border py-7">
+                <span className="num pt-1 text-[13px] t-gold">{String(i + 1).padStart(2, "0")}</span>
+                <div className="min-w-0">
+                  <h3 className="text-[20px] font-semibold tracking-[-0.015em] text-foreground">{p.title}</h3>
+                  <p className="mt-2 text-[16px] leading-relaxed text-muted-foreground">{p.body}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </FadeUp>
         <div className="order-1 lg:order-2">
           <EvidenceDocs />
         </div>
       </div>
     </Section>
 
-    {/* ============================= Showcase ============================= */}
+    {/* ============================= Monthly close report ============================= */}
+    <CloseReport />
+
+    {/* ============================= Portal preview ============================= */}
     <Section
+      className="pt-0 lg:pt-0"
       eyebrow="Inside the portal"
-      title="Your books. Not a black box."
+      title="Your books."
+      accent="Not a black box."
       lede="Your private portal puts your transactions and financial statements in one place. See the detail, choose a period and download what you need."
     >
       <PortalPreview />
-
-      <div className="depth-stage mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-        {[
-          {
-            icon: BookOpen,
-            title: "Organised for your business",
-            body: "Income and expenses grouped into the right accounts, with the detail behind every total.",
-          },
-          {
-            icon: ShieldCheck,
-            title: "Ready to share",
-            body: "Download Excel files, presentations or print-ready reports for your accountant and partners.",
-          },
-          {
-            icon: Lock,
-            title: "Private to your business",
-            body: "Your login gives you access to your own records — not anyone else’s.",
-          },
-        ].map((f) => (
-          <TiltCard key={f.title} max={3} className="surface-panel-flat h-full overflow-hidden p-6">
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-white/[0.05] text-primary">
-              <f.icon className="h-4 w-4" aria-hidden="true" />
-            </span>
-            <h3 className="mt-5 text-[15px] font-medium text-foreground">{f.title}</h3>
-            <p className="mt-2.5 text-[13px] leading-relaxed text-muted-foreground">{f.body}</p>
-          </TiltCard>
-        ))}
-      </div>
     </Section>
 
-    {/* ============================= Services digest ============================= */}
+    {/* ============================= Services ============================= */}
     <Section
       eyebrow="Engagements"
-      title="The everyday work, handled."
+      title="The everyday work,"
+      accent="handled."
       lede="From the monthly routine to a backlog that needs attention, we focus on keeping your books in order."
     >
-      <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-[1fr_0.85fr] lg:gap-16">
-        <motion.ul
-          className="min-w-0"
-          variants={listParent}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-80px" }}
-        >
-          {SERVICE_SUMMARY.map((s, i) => (
-            <motion.li
-              variants={listItem}
-              key={s.name}
-              className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-white/[0.06] py-5"
-            >
-              <span className="flex min-w-0 items-baseline gap-4">
-                <span className="stat-display shrink-0 text-[12px] text-muted-foreground/50">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span className="truncate text-[15.5px] text-foreground" title={s.name}>
+      <div className="mt-14 grid grid-cols-1 items-start gap-12 lg:grid-cols-[1fr_0.62fr] lg:gap-16">
+        <FadeUp className="min-w-0">
+          <ul className="border-t border-border">
+            {SERVICE_SUMMARY.map((s, i) => (
+              <li key={s.name} className="service-row">
+                <span className="num text-[22px] t-gold sm:text-[26px]">{String(i + 1).padStart(2, "0")}</span>
+                <span className="text-[22px] font-semibold tracking-[-0.02em] text-foreground sm:text-[24px]">
                   {s.name}
                 </span>
-              </span>
-              <span
-                className="truncate text-[12.5px] text-muted-foreground/80"
-                title={s.detail}
-              >
-                {s.detail}
-              </span>
-            </motion.li>
-          ))}
-          <motion.li variants={listItem} className="pt-7">
-            <Link
-              to="/services"
-              className="inline-flex items-center gap-2 text-[13.5px] text-primary transition-opacity duration-150 hover:opacity-80"
-            >
-              See what’s included
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </Link>
-          </motion.li>
-        </motion.ul>
-
-        <div className="surface-panel h-fit p-7 sm:p-8">
-          <span className="text-[14px] font-medium text-foreground">What you get every month</span>
-          <ul className="mt-6 space-y-4">
-            {[
-              "Your transactions, categorised",
-              "Reconciled bank and card accounts",
-              "Profit & loss, balance sheet, cash flow",
-              "Any questions that need your input",
-              "Downloadable and print-ready reports",
-            ].map((item) => (
-              <li key={item} className="flex items-start gap-3">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                <span className="text-[13.5px] leading-relaxed text-foreground/85">{item}</span>
+                <span className="service-detail">{s.detail}</span>
               </li>
             ))}
           </ul>
-          <div className="rule-hairline mt-7" />
-          <Link
-            to="/quote"
-            className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-4 py-3 text-[13.5px] font-medium text-primary-foreground"
-          >
+          <Link to="/services" className="link-teal mt-7 inline-flex items-center gap-2 text-[15px]">
+            See what’s included
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </FadeUp>
+
+        <FadeUp delay={0.08} className="paper-card p-7 sm:p-9">
+          <h3 className="text-[20px] font-semibold tracking-[-0.015em] text-foreground">
+            What you get every month
+          </h3>
+          <div className="rule-hairline my-6" />
+          <Included />
+          <Link to="/quote" className="btn-ink mt-8">
             Get a quote
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
-        </div>
+        </FadeUp>
       </div>
     </Section>
 
-    {/* ============================= Process ============================= */}
-    <Section eyebrow="How it runs" title="Here’s how we get started.">
-      <div className="relative mt-14">
-        <DepthAccents
-          accents={[
-            { x: "-4%", y: "-18%", size: 260, depth: 0.5, tone: "primary" },
-            { x: "46%", y: "-30%", size: 160, depth: 0.28, tone: "neutral" },
-            { x: "84%", y: "70%", size: 300, depth: 0.44, tone: "primary" },
-          ]}
-        />
-        <PerspectiveShowcase restTiltX={6} restTiltY={-3}>
-          <div className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-white/[0.06] bg-white/[0.05] sm:grid-cols-2 lg:grid-cols-4">
-            {PROCESS.map((p) => (
-              <div key={p.step} className="bg-card p-7">
-                <span className="stat-display text-[13px] text-primary">{p.step}</span>
-                <h3 className="headline-editorial mt-5 text-[17px] text-foreground">{p.title}</h3>
-                <p className="mt-3 text-[13px] leading-relaxed text-muted-foreground">{p.body}</p>
-              </div>
-            ))}
+    {/* ============================= Pricing ============================= */}
+    <Section id="pricing" eyebrow="Pricing" title="One flat fee." accent="No hourly billing.">
+      <FadeUp className="mt-12">
+        <p className="offer-ribbon" data-testid="offer-ribbon">
+          Founding client offer — first <span className="num">10</span> new clients get a business
+          website built for <span className="num">$100</span>. <span className="num">[SPOTS]</span>{" "}
+          spots left.
+        </p>
+
+        <div className="paper-card mt-6 grid grid-cols-1 gap-10 p-7 sm:p-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+          <div className="min-w-0">
+            <span className="eyebrow">Monthly bookkeeping</span>
+            <div className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <span className="text-[clamp(52px,9vw,96px)] font-bold leading-[0.95] tracking-[-0.04em] t-green">
+                From <span className="num">$[PRICE]</span>
+              </span>
+              <span className="text-[18px] text-muted-foreground">/month</span>
+            </div>
+            <p className="mt-6 max-w-[40ch] text-[17px] leading-relaxed text-muted-foreground">
+              You know what’s included and what it costs before we begin.
+            </p>
           </div>
-        </PerspectiveShowcase>
-      </div>
+          <div className="min-w-0 lg:border-l lg:border-border lg:pl-16">
+            <h3 className="text-[18px] font-semibold tracking-[-0.01em] text-foreground">What’s included</h3>
+            <div className="rule-hairline my-5" />
+            <Included />
+            <Link to="/quote" className="btn-ink mt-8">
+              Get your quote
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+        <p className="mt-5 font-mono text-[12.5px] t-quiet">Catch-up bookkeeping quoted separately.</p>
+      </FadeUp>
+    </Section>
+
+    {/* ============================= Process timeline ============================= */}
+    <Section eyebrow="How it runs" title="Here’s how we" accent="get started.">
+      <FadeUp className="relative mt-16">
+        <div
+          aria-hidden="true"
+          className="rule-gold absolute bottom-0 left-5 top-0 !h-auto w-px lg:bottom-auto lg:left-0 lg:right-0 lg:top-5 lg:!h-px lg:w-auto"
+        />
+        <ol className="grid grid-cols-1 gap-10 lg:grid-cols-4 lg:gap-8">
+          {PROCESS.map((p) => (
+            <li key={p.step} className="flex gap-5 lg:block">
+              <span className="timeline-node num">{p.step}</span>
+              <div className="min-w-0 lg:mt-7 lg:pr-4">
+                <h3 className="text-[20px] font-semibold tracking-[-0.015em] text-foreground">{p.title}</h3>
+                <p className="mt-2.5 text-[16px] leading-relaxed text-muted-foreground">{p.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </FadeUp>
     </Section>
 
     {/* ============================= CTA ============================= */}
-    <section className="mx-auto max-w-[1280px] px-5 pb-8 sm:px-8">
-      <div className="surface-panel relative overflow-hidden px-7 py-14 text-center sm:px-16 sm:py-20">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 -top-1/2 h-[200%] bg-[radial-gradient(ellipse_at_center,hsl(var(--primary)/0.12),transparent_62%)]"
-        />
-        <div className="relative mx-auto max-w-[58ch]">
-          <h2 className="headline-editorial text-[30px] text-foreground sm:text-[42px]">
-            <RevealText>Let’s take bookkeeping off your list.</RevealText>
-          </h2>
-          <p className="mt-5 text-[15px] leading-relaxed text-muted-foreground">
-            Tell us a little about your business and your books. We’ll work out what you need
-            and give you a flat monthly quote.
-          </p>
-          <div className="mt-9 flex flex-wrap justify-center gap-3">
-            <Link
-              to="/quote"
-              className="marketing-cta inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-[14px] font-medium text-primary-foreground"
-            >
-              Get a quote
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-            <Link
-              to="/about"
-              className="inline-flex items-center rounded-full marketing-secondary border border-border px-5 py-3 text-[14px] text-foreground/90 hover:border-white/20"
-            >
-              Meet Mizan
-            </Link>
-          </div>
+    <Section align="center" title="Let’s take bookkeeping" accent="off your list." lede={undefined}>
+      <FadeUp className="mx-auto max-w-[58ch] text-center">
+        <p className="mt-6 text-[17px] leading-relaxed text-muted-foreground">
+          Tell us a little about your business and your books. We’ll work out what you need and give
+          you a flat monthly quote.
+        </p>
+        <div className="mt-9 flex flex-wrap justify-center gap-3">
+          <Link to="/quote" className="btn-ink">
+            Get a quote
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+          <Link to="/about" className="btn-paper">
+            Meet Mizan
+          </Link>
         </div>
-      </div>
-    </section>
-    </div>
+      </FadeUp>
+    </Section>
+
+    {/* ============================= FAQ ============================= */}
+    <Faq />
   </MarketingShell>
 );
 

@@ -1,3 +1,4 @@
 # Current work
-- [x] Refine public-page wording and controls while preserving artwork and animations.
-- [x] Check public pages and navigation at desktop, tablet, and phone sizes.
+- [x] Ledger paper redesign of the public pages (theme, header, hero stage card, close report, pricing, timeline, FAQ, footer).
+- [x] Check all four public pages at desktop and 390px phone size.
+- [ ] Waiting on the user: real values for [PRICE] and [SPOTS].

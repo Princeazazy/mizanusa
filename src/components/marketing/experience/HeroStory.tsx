@@ -15,11 +15,24 @@ const hasWebGL = () => {
 };
 
 /**
- * Normal-flow hero: copy is readable and clickable on first paint; the 3D balance
+ * Normal-flow hero inside the ink "stage card": copy is readable and clickable on first paint; the 3D balance
  * loads lazily behind a poster and crossfades in once it has rendered.
  * Scroll drives the "books tie" story without pinning content over later sections.
  */
-export const HeroStory = ({ copy }: { copy: ReactNode }) => {
+export const HeroStory = ({
+  copy,
+  ticket,
+  marquee,
+  below,
+}: {
+  copy: ReactNode;
+  /** Price ticket, bottom-left of the stage card (after the scene on mobile). */
+  ticket?: ReactNode;
+  /** Band along the bottom edge of the stage card. */
+  marquee?: ReactNode;
+  /** Row overlapping the bottom edge of the stage card. */
+  below?: ReactNode;
+}) => {
   const prefs = useMotionPrefs();
   const section = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
@@ -101,14 +114,15 @@ export const HeroStory = ({ copy }: { copy: ReactNode }) => {
   }, [use3D]);
 
   return (
-    <section ref={section} className="hero-story relative isolate lg:min-h-[max(640px,calc(100svh-88px))]">
-      <div className="mx-auto grid max-w-[1320px] grid-cols-1 items-center gap-6 px-5 pb-14 pt-6 sm:px-8 sm:pt-10 lg:min-h-[max(640px,calc(100svh-88px))] lg:grid-cols-[0.9fr_1.1fr] lg:gap-2 lg:py-12">
-        <div className="relative z-10 order-1 min-w-0">{copy}</div>
+    <section ref={section} className="hero-story ledger-rules relative isolate px-4 pt-24">
+      <div className="stage-card paper-dark">
+        <div className="stage-grid">
+        <div className="stage-copy relative z-10 min-w-0">{copy}</div>
         <div
           ref={stage}
           data-testid="hero-stage"
           data-ready={ready || !use3D ? "true" : "false"}
-          className="hero-stage relative order-2 mx-auto aspect-[1/0.95] w-full max-w-[480px] cursor-grab lg:max-h-[780px] lg:max-w-[760px]"
+          className="hero-stage stage-scene relative mx-auto aspect-[1/0.95] w-full max-w-[400px] cursor-grab lg:max-w-[620px]"
         >
           <div className="marketing-scene-layer">
           <div
@@ -133,7 +147,11 @@ export const HeroStory = ({ copy }: { copy: ReactNode }) => {
           )}
           </div>
         </div>
+        {ticket && <div className="stage-ticket relative z-10">{ticket}</div>}
+        </div>
+        {marquee}
       </div>
+      {below}
     </section>
   );
 };

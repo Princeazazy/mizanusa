@@ -37,9 +37,9 @@ const Bars = () => {
         const h2 = (r.exp / max) * 84;
         return (
           <g key={r.m}>
-            <rect x={x} y={92 - h1} width={12} height={h1} rx={2} fill="hsl(var(--primary))" opacity={0.85} />
-            <rect x={x + 14} y={92 - h2} width={12} height={h2} rx={2} fill="hsl(var(--foreground))" opacity={0.22} />
-            <text x={x + 13} y={106} textAnchor="middle" fontSize={8} fill="hsl(var(--muted-foreground))">
+            <rect x={x} y={92 - h1} width={12} height={h1} rx={2} fill="hsl(var(--foreground))" />
+            <rect x={x + 14} y={92 - h2} width={12} height={h2} rx={2} fill="hsl(var(--primary))" />
+            <text x={x + 13} y={106} textAnchor="middle" fontSize={8} fontFamily="JetBrains Mono, monospace" fill="hsl(var(--muted-foreground))">
               {r.m}
             </text>
           </g>
@@ -48,6 +48,9 @@ const Bars = () => {
     </svg>
   );
 };
+
+/** Teal / ink / gold, from the paper theme. */
+const DONUT_TONES = ["var(--teal)", "var(--ink)", "var(--gold)"];
 
 const Donut = () => {
   let acc = 0;
@@ -64,8 +67,8 @@ const Donut = () => {
             cy={50}
             r={34}
             fill="none"
-            stroke="hsl(var(--primary))"
-            strokeOpacity={1 - i * 0.12}
+            style={{ stroke: DONUT_TONES[i % 3] }}
+            strokeOpacity={i < 3 ? 1 : i < 6 ? 0.55 : 0.3}
             strokeWidth={10}
             strokeDasharray={`${Math.max(0, len - 1.2)} ${C}`}
             strokeDashoffset={-acc}
@@ -79,7 +82,7 @@ const Donut = () => {
   );
 };
 
-/** Floating glass dashboard that rotates flat on scroll, layers separating in depth. */
+/** Floating sample dashboard that rotates flat on scroll, layers separating in depth. */
 export const PortalPreview = () => {
   const outer = useRef<HTMLDivElement>(null);
   const tilt = useTilt(4);
@@ -95,13 +98,13 @@ export const PortalPreview = () => {
     <div ref={outer} className="portal-stage mt-14">
       <motion.div style={{ rotateX }} className="portal-rot">
         <div ref={tilt.ref} onPointerMove={tilt.onPointerMove} onPointerLeave={tilt.onPointerLeave} className="portal-tilt">
-          <div className="portal-glass grid grid-cols-1 gap-5 p-5 sm:p-7 md:grid-cols-[1.3fr_1fr]">
+          <div className="portal-glass grid grid-cols-1 gap-5 md:grid-cols-[1.3fr_1fr]">
             <div className="flex items-center justify-between md:col-span-2">
-              <span className="text-[13px] text-foreground/85">Sample business · Oct 2025 – Mar 2026</span>
-              <span className="rounded-full border border-primary/30 px-2.5 py-1 text-[11px] text-primary">Sample data</span>
+              <span className="text-[15px] font-medium text-foreground">Sample business · <span className="num text-[13.5px]">Oct 2025 – Mar 2026</span></span>
+              <span className="sample-pill">Sample data</span>
             </div>
-            <motion.div style={{ z: z1 }} className="portal-layer p-5">
-              <div className="text-[12px] text-muted-foreground">Revenue, six months</div>
+            <motion.div style={{ z: z1 }} className="portal-layer p-6">
+              <div className="text-[14px] text-muted-foreground">Revenue, six months</div>
               <div className="stat-display mt-1 text-[30px] text-foreground sm:text-[38px]">
                 <CountUp value={REVENUE} format={money} />
               </div>
@@ -109,19 +112,19 @@ export const PortalPreview = () => {
                 <Bars />
               </div>
             </motion.div>
-            <motion.div style={{ z: z2 }} className="portal-layer flex items-center gap-5 p-5">
+            <motion.div style={{ z: z2 }} className="portal-layer flex items-center gap-6 p-6">
               <div className="h-[110px] w-[110px] shrink-0">
                 <Donut />
               </div>
               <div className="min-w-0">
-                <div className="text-[12px] text-muted-foreground">Operating expenses</div>
+                <div className="text-[14px] text-muted-foreground">Operating expenses</div>
                 <div className="stat-display mt-1 text-[22px] text-foreground">
                   <CountUp value={EXP_TOTAL} format={money} />
                 </div>
               </div>
             </motion.div>
-            <motion.div style={{ z: z3 }} className="portal-layer overflow-x-auto p-5 md:col-span-2">
-              <table className="w-full min-w-[320px] text-[12.5px]">
+            <motion.div style={{ z: z3 }} className="portal-layer overflow-x-auto p-6 md:col-span-2">
+              <table className="w-full min-w-[320px] text-[14.5px]">
                 <thead>
                   <tr className="text-left text-muted-foreground">
                     <th className="pb-2 font-normal">Category</th>
@@ -131,10 +134,10 @@ export const PortalPreview = () => {
                 </thead>
                 <tbody>
                   {SAMPLE_EXPENSES.slice(0, 5).map((e) => (
-                    <tr key={e.name} className="border-t border-white/[0.06]">
-                      <td className="py-2 text-foreground/85">{e.name}</td>
-                      <td className="stat-display py-2 text-right text-foreground/85">{money(e.value)}</td>
-                      <td className="py-2 text-right text-muted-foreground">{((e.value / EXP_TOTAL) * 100).toFixed(1)}%</td>
+                    <tr key={e.name} className="border-t border-border">
+                      <td className="py-3 text-foreground">{e.name}</td>
+                      <td className="num py-3 text-right text-foreground">{money(e.value)}</td>
+                      <td className="num py-3 text-right text-muted-foreground">{((e.value / EXP_TOTAL) * 100).toFixed(1)}%</td>
                     </tr>
                   ))}
                 </tbody>

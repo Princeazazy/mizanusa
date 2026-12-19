@@ -1,55 +1,59 @@
 import { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { SectionBoundary } from "@/components/marketing/SectionBoundary";
-import { DepthAccents, DepthHorizon } from "@/components/marketing/depth";
-import { RevealText } from "@/components/marketing/experience/Reveal";
+import { FadeUp } from "@/components/marketing/experience/Reveal";
 
-
-/** Consistent editorial section wrapper for the marketing routes. `eyebrow` is only a section label for error isolation — not rendered. */
+/**
+ * Editorial section wrapper for the marketing routes.
+ * `title` is set in Anek; `accent` is the second phrase, set in italic serif.
+ */
 export const Section = ({
   eyebrow,
   title,
+  accent,
   lede,
   children,
   className,
   align = "left",
   id,
-  depth = true,
-  horizon = true,
+  as: Heading = "h2",
+  ruled = false,
 }: {
   eyebrow?: string;
   title?: ReactNode;
+  accent?: ReactNode;
   lede?: ReactNode;
   children?: ReactNode;
   className?: string;
   align?: "left" | "center";
   id?: string;
-  /** Layered floating accents parallaxing behind the section. */
-  depth?: boolean;
-  /** Soft gradient horizon line at the top edge of the section. */
-  horizon?: boolean;
+  as?: "h1" | "h2";
+  /** Faint ledger-paper rules behind the section. */
+  ruled?: boolean;
 }) => (
   <section
     id={id}
-    className={cn("relative mx-auto max-w-[1280px] px-5 py-20 sm:px-8 sm:py-24", className)}
+    className={cn("relative scroll-mt-24 pt-[88px] lg:pt-[140px]", ruled && "ledger-rules", className)}
   >
-    {horizon && <DepthHorizon className="absolute inset-x-0 top-0" />}
-    {depth && <DepthAccents />}
-    {(title || lede) && (
-      <div className={cn("max-w-[62ch]", align === "center" && "mx-auto text-center")}>
-        {title && (
-          <h2 className="headline-editorial text-[30px] text-foreground sm:text-[40px]">
-            <RevealText>{title}</RevealText>
-          </h2>
-        )}
-        {lede && (
-          <p className="mt-5 text-[15px] leading-relaxed text-muted-foreground sm:text-[16px]">
-            {lede}
-          </p>
-        )}
-      </div>
-    )}
-    {children && <SectionBoundary label={eyebrow ?? id}>{children}</SectionBoundary>}
+    <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
+      {(title || lede) && (
+        <FadeUp className={cn("max-w-[820px]", align === "center" && "mx-auto text-center")}>
+          {eyebrow && (
+            <span className={cn("eyebrow mb-6", align === "center" && "justify-center")}>{eyebrow}</span>
+          )}
+          {title && (
+            <Heading className={Heading === "h1" ? "display-1" : "display-2"}>
+              {title}
+              {accent && <> <span className="serif-accent">{accent}</span></>}
+            </Heading>
+          )}
+          {lede && (
+            <p className="mt-6 max-w-[60ch] text-[17px] leading-relaxed text-muted-foreground">{lede}</p>
+          )}
+        </FadeUp>
+      )}
+      {children && <SectionBoundary label={eyebrow ?? id}>{children}</SectionBoundary>}
+    </div>
   </section>
 );
 

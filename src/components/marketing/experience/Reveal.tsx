@@ -2,41 +2,26 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useInView } from "framer-motion";
 import { EASE_OUT_EXPO } from "./prefs";
 
-/**
- * Heading that reveals word-by-word from behind a mask (700ms, ease-out-expo, once).
- * Words on the same line rise together closely, so it reads as a line reveal.
- * Non-string children are revealed as one masked block.
- */
-export const RevealText = ({ children, className }: { children: ReactNode; className?: string }) => {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-10% 0px" });
-  const parts = typeof children === "string" ? children.split(" ") : null;
-  const item = (i: number) => ({
-    initial: { y: "105%" },
-    animate: inView ? { y: "0%" } : undefined,
-    transition: { duration: 0.7, ease: EASE_OUT_EXPO, delay: i * 0.035 },
-  });
-  return (
-    <span ref={ref} className={className}>
-      {parts ? (
-        parts.map((w, i) => (
-          <span key={i} className="reveal-mask">
-            <motion.span className="inline-block" {...item(i)}>
-              {w}
-              {i < parts.length - 1 ? "\u00a0" : ""}
-            </motion.span>
-          </span>
-        ))
-      ) : (
-        <span className="reveal-mask">
-          <motion.span className="inline-block" {...item(0)}>
-            {children}
-          </motion.span>
-        </span>
-      )}
-    </span>
-  );
-};
+/** One simple fade-up per block, once, when it scrolls into view. */
+export const FadeUp = ({
+  children,
+  className,
+  delay = 0,
+}: {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+}) => (
+  <motion.div
+    className={className}
+    initial={{ opacity: 0, y: 16 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, margin: "0px 0px -60px 0px" }}
+    transition={{ duration: 0.6, ease: EASE_OUT_EXPO, delay }}
+  >
+    {children}
+  </motion.div>
+);
 
 /** Counts a number up once when it scrolls into view. */
 export const CountUp = ({

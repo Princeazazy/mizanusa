@@ -1,102 +1,132 @@
-import { ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { ReactNode, useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { MotionConfig } from "framer-motion";
 import mizanMark from "@/assets/mizan-mark.png";
 import { MarketingHeader } from "./MarketingHeader";
 import { LoginLink, LoginRole } from "@/components/auth/LoginNav";
-import { ParallaxField } from "./depth";
 import { SmoothScroll } from "./experience/SmoothScroll";
 
-const COLUMNS: { heading: string; links: { to?: string; role?: LoginRole; label: string }[] }[] = [
+type FooterLink = { to?: string; href?: string; role?: LoginRole; label: string; mono?: boolean };
+
+const COLUMNS: { heading: string; links: FooterLink[] }[] = [
   {
-    heading: "Mizan",
+    heading: "Services",
+    links: [
+      { to: "/services#monthly", label: "Monthly bookkeeping" },
+      { to: "/services#reconciliation", label: "Bank & card reconciliation" },
+      { to: "/services#statements", label: "Financial statements" },
+      { to: "/services#catchup", label: "Catch-up bookkeeping" },
+    ],
+  },
+  {
+    heading: "Company",
     links: [
       { to: "/", label: "Home" },
-      { to: "/services", label: "Services" },
       { to: "/about", label: "About" },
+      { to: "/#pricing", label: "Pricing" },
+      { to: "/quote", label: "Get a quote" },
     ],
   },
   {
-    heading: "Get in touch",
+    heading: "Client access",
     links: [
-      { to: "/quote", label: "Request a quote" },
-      { role: "client", label: "Client Login" },
-      { role: "bookkeeper", label: "Bookkeeper Login" },
+      { role: "client", label: "Client login" },
+      { role: "bookkeeper", label: "Bookkeeper login" },
     ],
   },
-
+  {
+    heading: "Contact",
+    links: [
+      { href: "mailto:info@mizanusa.com", label: "info@mizanusa.com" },
+      { href: "tel:+14453068155", label: "+1 445-306-8155", mono: true },
+      { href: "https://mizanusa.com", label: "mizanusa.com" },
+    ],
+  },
 ];
 
+const footerLink = "text-left text-[15px] text-white/75 transition-colors duration-150 hover:text-white";
+
 export const MarketingFooter = () => (
-  <footer className="mt-28 border-t border-white/[0.06]">
-    <div className="mx-auto max-w-[1280px] px-5 py-14 sm:px-8">
-      <div className="grid grid-cols-1 gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
+  <footer className="paper-footer paper-dark mt-[88px] lg:mt-[140px]">
+    <div className="relative z-[1] mx-auto max-w-[1200px] px-5 pb-[20vw] pt-16 sm:px-8 lg:pt-24">
+      <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.2fr_2.8fr]">
         <div className="max-w-[34ch]">
-          <div className="flex items-center gap-3">
-            <img src={mizanMark} alt="" className="h-9 w-auto object-contain" />
-            <span className="text-[15px] font-medium tracking-[-0.01em] text-foreground">Mizan</span>
+          <div className="flex items-center gap-2.5">
+            <img src={mizanMark} alt="" className="h-8 w-auto object-contain" />
+            <span className="text-[20px] font-bold tracking-[-0.02em] text-white">Mizan</span>
           </div>
-          <p className="mt-4 text-[13.5px] leading-relaxed text-muted-foreground">
-            Monthly bookkeeping for small businesses.
-            Clear records, useful reports and one flat monthly fee.
-          </p>
-          <p className="mt-5 text-[12px] leading-relaxed text-muted-foreground/70">
-            Philadelphia, Pennsylvania · Serving clients nationwide
+          <p className="mt-5 text-[15px] leading-relaxed">
+            Monthly bookkeeping for small businesses. Clear records, useful reports and one flat
+            monthly fee.
           </p>
         </div>
 
-        {COLUMNS.map((col) => (
-          <nav key={col.heading} aria-label={col.heading}>
-            <span className="eyebrow-label">{col.heading}</span>
-            <ul className="mt-4 space-y-2.5">
-              {col.links.map((l) => (
-                <li key={(l.to ?? l.role) + l.label}>
-                  {l.role ? (
-                    <LoginLink
-                      role={l.role}
-                      className="text-left text-[13.5px] text-muted-foreground transition-colors duration-150 hover:text-primary"
-                    >
-                      {l.label}
-                    </LoginLink>
-                  ) : (
-                    <Link
-                      to={l.to!}
-                      className="text-[13.5px] text-muted-foreground transition-colors duration-150 hover:text-primary"
-                    >
-                      {l.label}
-                    </Link>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </nav>
-        ))}
+        <div className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4">
+          {COLUMNS.map((col) => (
+            <nav key={col.heading} aria-label={col.heading} className="min-w-0">
+              <span className="eyebrow-label">{col.heading}</span>
+              <ul className="mt-5 space-y-3">
+                {col.links.map((l) => (
+                  <li key={l.label} className="min-w-0 break-words">
+                    {l.role ? (
+                      <LoginLink role={l.role} className={footerLink}>
+                        {l.label}
+                      </LoginLink>
+                    ) : l.href ? (
+                      <a href={l.href} className={`${footerLink} ${l.mono ? "num text-[14px]" : ""}`}>
+                        {l.label}
+                      </a>
+                    ) : (
+                      <Link to={l.to!} className={footerLink}>
+                        {l.label}
+                      </Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+        </div>
       </div>
 
-      <div className="rule-hairline mt-12" />
-      <div className="mt-5 flex flex-col gap-2 text-[11.5px] text-muted-foreground/65 sm:flex-row sm:items-center sm:justify-between">
-        <span>© {new Date().getFullYear()} Mizan. All rights reserved.</span>
-        <span>
-          Bookkeeping and financial reporting services. Not an audit, review or attestation
-          engagement.
-        </span>
-      </div>
+      <div className="mt-16 h-px bg-white/10" />
+      <p className="mt-6 text-[13px] text-white/60">
+        © <span className="num">2026</span> Mizan. Bookkeeping services. Mizan does not prepare tax
+        returns.
+      </p>
     </div>
+    <span className="footer-wordmark" aria-hidden="true">
+      Mizan
+    </span>
   </footer>
 );
 
-/** Shared chrome for every public marketing route. */
-export const MarketingShell = ({ children }: { children: ReactNode }) => (
-  <div className="mizan-public relative min-h-screen overflow-x-clip futuristic-bg">
-    <SmoothScroll />
-    <ParallaxField />
-    <div className="light-beam light-beam-left opacity-40" />
-    <div className="light-beam light-beam-right opacity-40" />
-    <div className="relative z-[1]">
-      <MarketingHeader />
-      <main>{children}</main>
-      <MarketingFooter />
-    </div>
-  </div>
-);
+/** Scrolls to the element named by the URL hash (e.g. /#pricing) under the fixed header. */
+const useHashScroll = () => {
+  const { hash, key } = useLocation();
+  useEffect(() => {
+    if (!hash) return;
+    const id = window.setTimeout(() => {
+      const el = document.getElementById(decodeURIComponent(hash.slice(1)));
+      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 96 });
+    }, 60);
+    return () => window.clearTimeout(id);
+  }, [hash, key]);
+};
+
+/** Shared chrome for every public marketing route. Owns the scoped "Ledger paper" theme. */
+export const MarketingShell = ({ children }: { children: ReactNode }) => {
+  useHashScroll();
+  return (
+    <MotionConfig reducedMotion="user">
+      <div className="theme-paper paper-page relative min-h-screen overflow-x-clip">
+        <SmoothScroll />
+        <MarketingHeader />
+        <main>{children}</main>
+        <MarketingFooter />
+      </div>
+    </MotionConfig>
+  );
+};
 
 export default MarketingShell;
