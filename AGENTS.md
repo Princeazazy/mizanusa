@@ -5,3 +5,4 @@
 - Marketing previews use fictional sample data only, labelled "Sample data". Why: never expose client books publicly.
 - GSAP, Lenis and R3F chunks are dynamically imported. Why: first paint stays readable and clickable without 3D.
 - Marketing canvases clear to alpha zero without fullscreen postprocessing; mask the expanded scene layer and scope shared-artwork overrides to marketing. Why: the page background must continue behind every scene without changing auth artwork.
+- Keep marketing hero and evidence sections in normal document flow with content-driven minimum heights; do not pin them or use negative section margins. Why: scroll animations must never overlay headings, buttons, or subsequent sections.

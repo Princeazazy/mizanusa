@@ -15,9 +15,9 @@ const hasWebGL = () => {
 };
 
 /**
- * Pinned hero: copy is readable and clickable on first paint; the 3D balance
+ * Normal-flow hero: copy is readable and clickable on first paint; the 3D balance
  * loads lazily behind a poster and crossfades in once it has rendered.
- * Scroll drives the "books tie" story (desktop: pinned ~120vh; mobile: scrubbed, no pin).
+ * Scroll drives the "books tie" story without pinning content over later sections.
  */
 export const HeroStory = ({ copy }: { copy: ReactNode }) => {
   const prefs = useMotionPrefs();
@@ -39,23 +39,13 @@ export const HeroStory = ({ copy }: { copy: ReactNode }) => {
     Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(([{ gsap }, { ScrollTrigger }]) => {
       if (cancelled || !section.current) return;
       gsap.registerPlugin(ScrollTrigger);
-      const st = ScrollTrigger.create(
-        prefs.desktop
-          ? {
-              trigger: section.current,
-              start: "top top",
-              end: "+=120%",
-              pin: true,
-              anticipatePin: 1,
-              onUpdate: (self) => (story.current.progress = self.progress),
-            }
-          : {
-              trigger: section.current,
-              start: "top top",
-              end: "bottom top",
-              onUpdate: (self) => (story.current.progress = Math.min(1, self.progress * 1.4)),
-            },
-      );
+      const st = ScrollTrigger.create({
+        trigger: section.current,
+        start: "top top",
+        end: "bottom top",
+        invalidateOnRefresh: true,
+        onUpdate: (self) => (story.current.progress = Math.min(1, self.progress * 1.4)),
+      });
       story.current.progress = st.progress;
       kill = () => st.kill();
     });
@@ -111,14 +101,14 @@ export const HeroStory = ({ copy }: { copy: ReactNode }) => {
   }, [use3D]);
 
   return (
-    <section ref={section} className="hero-story relative lg:h-[calc(100vh-88px)] lg:min-h-[640px]">
-      <div className="mx-auto grid h-full max-w-[1320px] grid-cols-1 items-center gap-6 px-5 pb-14 pt-6 sm:px-8 sm:pt-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-2 lg:py-0">
+    <section ref={section} className="hero-story relative isolate lg:min-h-[max(640px,calc(100svh-88px))]">
+      <div className="mx-auto grid max-w-[1320px] grid-cols-1 items-center gap-6 px-5 pb-14 pt-6 sm:px-8 sm:pt-10 lg:min-h-[max(640px,calc(100svh-88px))] lg:grid-cols-[0.9fr_1.1fr] lg:gap-2 lg:py-12">
         <div className="relative z-10 order-2 min-w-0 lg:order-1">{copy}</div>
         <div
           ref={stage}
           data-testid="hero-stage"
           data-ready={ready || !use3D ? "true" : "false"}
-          className="hero-stage relative order-1 mx-auto aspect-[1/0.95] w-full max-w-[760px] cursor-grab lg:order-2 lg:aspect-auto lg:h-full lg:max-h-[780px]"
+          className="hero-stage relative order-1 mx-auto aspect-[1/0.95] w-full max-w-[760px] cursor-grab lg:order-2 lg:max-h-[780px]"
         >
           <div className="marketing-scene-layer">
           <div

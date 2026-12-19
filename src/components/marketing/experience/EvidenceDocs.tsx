@@ -185,11 +185,9 @@ export const EvidenceDocs = () => {
             defaults: { ease: "none" },
             scrollTrigger: {
               trigger: section,
-              start: "top top+=72",
-              end: "+=150%",
-              pin: true,
+              start: "top 80%",
+              end: "bottom 35%",
               scrub: 0.45,
-              anticipatePin: 1,
               invalidateOnRefresh: true,
             },
           });

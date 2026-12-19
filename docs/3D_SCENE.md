@@ -29,11 +29,10 @@ Performance: DPR `[1, 2]` desktop / `[1, 1.5]` mobile, `AdaptiveDpr`, frameloop 
 
 ### Scroll story
 `HeroStory` writes `story.progress` (0→1) from a GSAP ScrollTrigger:
-- Desktop (≥1024px, fine pointer): hero pinned for `+=120%`.
-- Mobile/tablet: no pin; progress scrubs as the hero scrolls out.
+- All viewport sizes: no pin; progress scrubs as the hero scrolls out. The hero grows with its copy rather than imposing a fixed height.
 - Reduced motion: no 3D, poster only, progress fixed at 1.
 
-The scene damps toward the target (`MathUtils.damp`, λ=4), so jumps/fast scrolls animate and the end state is always reached. Timeline (in progress units): sheets fall 0.06–0.68 (staggered 0.12), beam levels 0.05–0.72, teal pulse fires once at 0.74 (re-arms below 0.6), camera push-in toward the needle 0.74–1. The section after the hero (`.handoff-sheet`) has `margin-top: -30vh` on pinned layouts so it slides up over the hero during the push-in.
+The scene damps toward the target (`MathUtils.damp`, λ=4), so jumps/fast scrolls animate and the end state is always reached. Timeline (in progress units): sheets fall 0.06–0.68 (staggered 0.12), beam levels 0.05–0.72, teal pulse fires once at 0.74 (re-arms below 0.6), camera push-in toward the needle 0.74–1. The section after the hero (`.handoff-sheet`) follows it in normal flow without negative margins or overlay transitions.
 
 Poster: `BalancePoster` (SVG) is shown until the scene has rendered 4 frames, then crossfades (700ms out / 1000ms in). It is also the permanent fallback with no WebGL or reduced motion.
 Marketing-only CSS removes the shared poster's halo and SVG filter, and places it inside the same transparent scene mask. The About scale already clears to alpha zero; `.marketing-balance` masks its bounds and disables its CSS glows/filtered poster without changing the shared auth scene. Evidence and portal stage wrappers have no background, border or shadow; individual document/report layers retain their translucent material surfaces.
@@ -41,7 +40,7 @@ Marketing-only CSS removes the shared poster's halo and SVG filter, and places i
 Cursor: mouse only. `px/py` drive camera parallax and the beam dip; drag rotates (yaw). Touch never captures scroll (`touch-action: pan-y`).
 
 ## Evidence documents — `EvidenceDocs.tsx`
-CSS 3D, framer-motion and a lazy GSAP/ScrollTrigger timeline. The `DOCS` array owns every fictional transaction, source reference, matched row and journal line; no client data is imported. Three sharp DOM panels fan out from a stack (`x` position %, `rot` rotateY°). Desktop pins the whole Evidence standard section for `+=150%` with 0.45s scrub. Card → bank → invoice activate at timeline positions 0 / 0.31 / 0.62: rows reveal, the matched row highlights, a token follows the SVG connector with MotionPathPlugin, and the coded ledger line appears. At 0.94 all panels remain lit and “Ties to statement” appears. Stage tilt follows the cursor, max 6° (`useTilt(6)`). Phone layouts stack each document over its own ledger line with viewport-triggered reveals and no pin. Reduced motion skips GSAP and shows the complete matched state.
+CSS 3D, framer-motion and a lazy GSAP/ScrollTrigger timeline. The `DOCS` array owns every fictional transaction, source reference, matched row and journal line; no client data is imported. Three sharp DOM panels fan out from a stack (`x` position %, `rot` rotateY°). Desktop scrubs the Evidence standard section from `top 80%` to `bottom 35%` with 0.45s scrub, without pinning. Card → bank → invoice activate at timeline positions 0 / 0.31 / 0.62: rows reveal, the matched row highlights, a token follows the SVG connector with MotionPathPlugin, and the coded ledger line appears. At 0.94 all panels remain lit and “Ties to statement” appears. Stage tilt follows the cursor, max 6° (`useTilt(6)`). Phone layouts stack each document over its own ledger line with viewport-triggered reveals and no pin. Reduced motion skips GSAP and shows the complete matched state.
 
 ## Portal preview — `PortalPreview.tsx`
 Glass panel; `rotateX` 25°→0 driven by `useScroll` (spring-smoothed). Layers separate in Z (60/36/18px at peak) then settle to 35%. Cursor tilt max 4°. Data is the fictional `SAMPLE_MONTHS` / `SAMPLE_EXPENSES`, labelled "Sample data".
