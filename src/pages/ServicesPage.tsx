@@ -169,7 +169,7 @@ const ServicesPage = () => (
         </div>
         <Link
           to="/quote"
-          className="btn-glow inline-flex shrink-0 items-center gap-2 rounded-xl bg-primary px-5 py-3 text-[14px] font-medium text-primary-foreground"
+          className="btn-glow inline-flex shrink-0 items-center gap-2 rounded-full bg-primary px-5 py-3 text-[14px] font-medium text-primary-foreground"
         >
           Get a quote
           <ArrowRight className="h-4 w-4" aria-hidden="true" />

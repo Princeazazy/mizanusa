@@ -133,13 +133,13 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11", "ss01";
-    letter-spacing: -0.011em;
+    letter-spacing: -0.005em;
     -webkit-font-smoothing: antialiased;
   }
 
   h1, h2, h3, h4 {
-    letter-spacing: -0.022em;
+    letter-spacing: -0.02em;
+    font-weight: 600;
   }
 
   table {
@@ -174,36 +174,19 @@
   .futuristic-bg {
     position: relative;
     background:
-      radial-gradient(ellipse 80% 50% at 50% -18%, hsl(var(--primary) / 0.055), transparent 72%),
-      radial-gradient(ellipse 60% 45% at 8% 100%, hsl(232 24% 12% / 0.9), transparent 70%),
+      radial-gradient(ellipse 70% 45% at 85% -10%, hsl(var(--primary) / 0.06), transparent 70%),
+      radial-gradient(ellipse 60% 45% at 0% 100%, hsl(215 30% 10% / 0.7), transparent 70%),
       hsl(var(--background));
   }
 
   /* Faint dot lattice — quiet, never noisy */
   .futuristic-bg::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    background-image: radial-gradient(hsl(0 0% 100% / 0.03) 1px, transparent 1px);
-    background-size: 34px 34px;
-    mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, black, transparent 85%);
-    -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, black, transparent 85%);
+    content: none;
   }
 
   /* Light beams kept as a whisper of key light, never a colour wash */
   .light-beam {
-    position: absolute;
-    width: 340px;
-    height: 620px;
-    background: linear-gradient(
-      180deg,
-      hsl(0 0% 100% / 0.035) 0%,
-      transparent 100%
-    );
-    filter: blur(70px);
-    pointer-events: none;
+    display: none;
   }
 
   .light-beam-left {
@@ -238,11 +221,7 @@
   }
 
   .glass-card:hover {
-    border-color: hsl(var(--primary) / 0.22);
-    box-shadow:
-      var(--shadow-card),
-      0 0 0 1px hsl(var(--primary) / 0.08),
-      inset 0 0 42px hsl(var(--primary) / 0.05);
+    border-color: hsl(0 0% 100% / 0.12);
   }
 
   .glass-card-solid {
@@ -259,8 +238,8 @@
   }
 
   .floating-card:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-md), inset 0 0 50px hsl(var(--primary) / 0.06);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
   }
 
   /* ---------- Sidebar ---------- */
@@ -283,7 +262,7 @@
   .sidebar-nav-item.active {
     @apply text-primary;
     background: hsl(var(--primary) / 0.12);
-    box-shadow: inset 0 0 0 1px hsl(var(--primary) / 0.25), 0 0 24px -6px hsl(var(--primary) / 0.35);
+    box-shadow: inset 0 0 0 1px hsl(var(--primary) / 0.22);
   }
 
   /* ---------- Stat cards ---------- */
@@ -296,27 +275,22 @@
     @apply absolute top-0 left-0 h-full;
     width: 2px;
     background: var(--gradient-primary);
-    box-shadow: 0 0 22px hsl(var(--primary) / 0.45);
   }
 
   .stat-card-income::before {
     background: linear-gradient(180deg, hsl(var(--income)), hsl(162 68% 60%));
-    box-shadow: 0 0 22px hsl(var(--income) / 0.45);
   }
 
   .stat-card-expense::before {
     background: linear-gradient(180deg, hsl(var(--expense)), hsl(356 70% 68%));
-    box-shadow: 0 0 22px hsl(var(--expense) / 0.4);
   }
 
   .stat-card-warning::before {
     background: linear-gradient(180deg, hsl(var(--warning)), hsl(41 92% 68%));
-    box-shadow: 0 0 22px hsl(var(--warning) / 0.4);
   }
 
   .stat-card-info::before {
     background: linear-gradient(180deg, hsl(var(--info)), hsl(214 88% 72%));
-    box-shadow: 0 0 22px hsl(var(--info) / 0.4);
   }
 
   /* ---------- Badges ---------- */
@@ -335,12 +309,11 @@
   .badge-expense { @apply bg-expense/10 text-expense border-expense/25 font-medium; }
 
   /* ---------- Glow utilities ---------- */
-  .glow-cyan { box-shadow: 0 0 48px -12px hsl(var(--primary) / 0.35); }
-  .glow-text-cyan { text-shadow: 0 0 24px hsl(var(--primary) / 0.4); }
+  .glow-cyan { box-shadow: none; }
+  .glow-text-cyan { text-shadow: none; }
 
   .donut-glow {
-    filter: drop-shadow(0 0 18px hsl(var(--primary) / 0.25))
-            drop-shadow(0 0 44px hsl(var(--glow-purple) / 0.14));
+    filter: none;
   }
 
   /* ---------- Charts ---------- */
@@ -354,7 +327,7 @@
   .bar-gradient-8 { background: linear-gradient(180deg, hsl(var(--glow-purple)), hsl(var(--glow-purple) / 0.35)); }
 
   .bar-glow {
-    box-shadow: 0 0 16px hsl(var(--primary) / 0.10), 0 0 40px hsl(var(--primary) / 0.06);
+    box-shadow: none;
   }
 
   .cf-dot-incoming { background-color: hsl(var(--chart-incoming)); }
@@ -363,12 +336,10 @@
 
   .cf-bar-incoming {
     background: linear-gradient(180deg, hsl(var(--chart-incoming)), hsl(var(--chart-incoming) / 0.35));
-    box-shadow: 0 0 16px hsl(var(--chart-incoming) / 0.12);
   }
 
   .cf-bar-outgoing {
     background: linear-gradient(180deg, hsl(var(--chart-outgoing)), hsl(var(--chart-outgoing) / 0.35));
-    box-shadow: 0 0 16px hsl(var(--chart-outgoing) / 0.12);
   }
 
   /* ---------- Amounts ---------- */
@@ -466,34 +437,12 @@
     100% { background-position: 0% 50%; }
   }
 
-  @keyframes pulse-glow {
-    0%, 100% { box-shadow: 0 0 22px -6px hsl(var(--primary) / 0.28); }
-    50% { box-shadow: 0 0 44px -8px hsl(var(--primary) / 0.45); }
-  }
-
-  .pulse-glow { animation: pulse-glow 4s ease-in-out infinite; }
+  .pulse-glow { animation: none; }
 
   /* ---------- Logo ---------- */
   .logo-glow-pulse {
-    animation: logo-glow 5s ease-in-out infinite;
-    transition: filter var(--transition-smooth);
-  }
-
-  .logo-glow-pulse:hover {
     animation: none;
-    filter: drop-shadow(0 0 24px hsl(var(--primary) / 0.55))
-            drop-shadow(0 0 52px hsl(var(--primary) / 0.28));
-  }
-
-  @keyframes logo-glow {
-    0%, 100% {
-      filter: drop-shadow(0 0 12px hsl(var(--primary) / 0.28))
-              drop-shadow(0 0 26px hsl(var(--primary) / 0.14));
-    }
-    50% {
-      filter: drop-shadow(0 0 20px hsl(var(--primary) / 0.38))
-              drop-shadow(0 0 44px hsl(var(--primary) / 0.2));
-    }
+    filter: none;
   }
 
   /* ---------- Interactions ---------- */
@@ -523,33 +472,31 @@
   /* ---------- Buttons ---------- */
   .btn-glow {
     @apply bg-primary text-primary-foreground font-medium;
-    transition: box-shadow var(--transition-smooth), transform var(--transition-smooth),
-      filter var(--transition-smooth);
-    box-shadow: 0 0 0 1px hsl(var(--primary) / 0.4), 0 10px 30px -12px hsl(var(--primary) / 0.55);
+    border-radius: 999px !important;
+    box-shadow: none;
+    transition: background-color var(--transition-smooth), opacity var(--transition-smooth);
   }
 
   .btn-glow:hover {
-    box-shadow: 0 0 0 1px hsl(var(--primary) / 0.6), 0 14px 40px -10px hsl(var(--primary) / 0.7);
-    transform: translateY(-1px);
-    filter: brightness(1.05);
+    background-color: hsl(var(--primary-glow));
   }
 
   .btn-ghost-outline {
-    @apply text-foreground/80 font-medium rounded-xl;
-    background: hsl(0 0% 100% / 0.02);
-    border: 1px solid var(--hairline);
+    @apply text-foreground/85 font-medium rounded-full;
+    background: transparent;
+    border: 1px solid hsl(0 0% 100% / 0.14);
     transition: all var(--transition-smooth);
   }
 
   .btn-ghost-outline:hover {
     background: hsl(0 0% 100% / 0.05);
-    border-color: hsl(var(--primary) / 0.3);
+    border-color: hsl(0 0% 100% / 0.24);
     color: hsl(var(--foreground));
   }
 
   /* ---------- Tabs ---------- */
   .futuristic-tab {
-    @apply px-4 py-2 rounded-xl text-sm font-medium;
+    @apply px-4 py-2 rounded-full text-sm font-medium;
     @apply text-muted-foreground hover:text-foreground hover:bg-accent/50;
     transition: all var(--transition-smooth);
   }
@@ -562,13 +509,13 @@
 
   /* ---------- Labels ---------- */
   .section-header {
-    @apply text-[10.5px] font-medium uppercase text-muted-foreground mb-4;
-    letter-spacing: 0.16em;
+    @apply text-[12.5px] font-medium text-muted-foreground mb-4;
+    letter-spacing: 0;
   }
 
   .eyebrow {
-    @apply text-[10.5px] font-medium uppercase text-muted-foreground;
-    letter-spacing: 0.18em;
+    @apply text-[12.5px] font-medium text-muted-foreground;
+    letter-spacing: 0;
   }
 
   /* ---------- Upload zone ---------- */
@@ -691,24 +638,19 @@
   }
 
   .tilt-surface:hover {
-    transform: perspective(1100px) rotateX(1.6deg) translateY(-3px);
-    border-color: hsl(0 0% 100% / 0.11);
-    box-shadow:
-      0 1px 0 0 hsl(0 0% 100% / 0.06) inset,
-      0 2px 4px hsl(232 40% 2% / 0.6),
-      0 14px 26px -8px hsl(232 40% 2% / 0.6),
-      0 38px 70px -22px hsl(232 40% 2% / 0.85);
+    transform: translateY(-2px);
+    border-color: hsl(0 0% 100% / 0.12);
   }
 
   /* Typography discipline */
   .eyebrow-label {
-    @apply block text-[10px] font-medium uppercase text-muted-foreground;
-    letter-spacing: 0.2em;
+    @apply block text-[12.5px] font-medium text-muted-foreground;
+    letter-spacing: 0;
   }
 
   .stat-display {
     font-variant-numeric: tabular-nums;
-    font-feature-settings: "ss01", "tnum";
+    font-feature-settings: "tnum";
     letter-spacing: -0.025em;
     font-weight: 500;
     color: hsl(var(--foreground));
@@ -721,9 +663,9 @@
   }
 
   .headline-editorial {
-    letter-spacing: -0.035em;
-    line-height: 1.02;
-    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.04;
+    font-weight: 600;
   }
 
   .rule-hairline {
@@ -741,8 +683,7 @@
   }
 
   .chart-tooltip-title {
-    @apply mb-1.5 text-[10px] font-medium uppercase text-muted-foreground;
-    letter-spacing: 0.16em;
+    @apply mb-1.5 text-[11.5px] font-medium text-muted-foreground;
   }
 
   .chart-tooltip-row {
@@ -792,48 +733,14 @@
      Border is painted by a masked pseudo-element so it follows any radius. */
   .halo-card {
     position: relative;
-    border-color: transparent !important;
-    box-shadow:
-      0 1px 0 0 hsl(0 0% 100% / 0.05) inset,
-      0 18px 44px -22px hsl(230 40% 1% / 0.85),
-      0 0 22px -6px hsl(var(--glow-blue) / 0.20),
-      0 0 60px -14px hsl(var(--glow-violet) / 0.22),
-      0 0 90px -20px hsl(var(--glow-cyan) / 0.16);
-    transition: box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .halo-card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 1px;
-    background: var(--gradient-halo);
-    opacity: 0.62;
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
-    z-index: 2;
-    transition: opacity 260ms ease;
-  }
-
-  .halo-card:hover::before { opacity: 0.9; }
-
-  .halo-card:hover {
-    box-shadow:
-      0 1px 0 0 hsl(0 0% 100% / 0.06) inset,
-      0 22px 52px -22px hsl(230 40% 1% / 0.9),
-      0 0 26px -6px hsl(var(--glow-blue) / 0.3),
-      0 0 72px -14px hsl(var(--glow-violet) / 0.3),
-      0 0 110px -20px hsl(var(--glow-cyan) / 0.22);
+    border-color: hsl(0 0% 100% / 0.1) !important;
+    box-shadow: 0 1px 0 0 hsl(0 0% 100% / 0.05) inset, 0 24px 60px -30px hsl(230 40% 1% / 0.9);
   }
 
   /* ---------- Card chrome ---------- */
   .card-label {
-    @apply text-[11px] font-medium uppercase text-muted-foreground;
-    letter-spacing: 0.16em;
+    @apply text-[12.5px] font-medium text-muted-foreground;
+    letter-spacing: 0;
   }
 
   .ghost-icon-btn {
@@ -871,8 +778,7 @@
   }
 
   .segment {
-    @apply rounded-full px-3 py-1 text-[11px] font-medium uppercase text-muted-foreground;
-    letter-spacing: 0.1em;
+    @apply rounded-full px-3 py-1 text-[12px] font-medium text-muted-foreground;
     transition: color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
   }
 
@@ -887,9 +793,9 @@
   /* ---------- Hero figure ---------- */
   .hero-figure {
     font-variant-numeric: tabular-nums;
-    font-feature-settings: "ss01", "tnum";
-    font-weight: 300;
-    letter-spacing: -0.03em;
+    font-feature-settings: "tnum";
+    font-weight: 500;
+    letter-spacing: -0.02em;
     line-height: 1;
     color: hsl(var(--foreground));
     font-size: clamp(1.75rem, 4.4vw, 2.5rem);
@@ -923,7 +829,6 @@
 
   @media print {
     .halo-card { box-shadow: none !important; border: 1px solid #333 !important; }
-    .halo-card::before { display: none !important; }
   }
 }
 
@@ -932,16 +837,9 @@
    Transform/opacity only; never layout-triggering.
    ============================================================ */
 @layer components {
-  .depth-grid {
-    background-image:
-      radial-gradient(circle at center, hsl(0 0% 100% / 0.055) 1px, transparent 1px);
-    background-size: 34px 34px;
-  }
-
+  .depth-grid,
   .depth-grid-far {
-    background-image:
-      radial-gradient(circle at center, hsl(var(--primary) / 0.07) 1px, transparent 1px);
-    background-size: 88px 88px;
+    background-image: none;
   }
 
   .depth-vignette {
@@ -973,10 +871,7 @@
 @layer components {
   .reveal-mask { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.08em; margin-bottom: -0.08em; }
   .text-sheen {
-    background: linear-gradient(100deg, hsl(var(--primary)) 0%, hsl(var(--primary)) 40%, hsl(170 90% 82%) 50%, hsl(var(--primary)) 60%, hsl(var(--primary)) 100%);
-    background-size: 250% 100%;
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    animation: mz-sheen 7s ease-in-out infinite;
+    color: hsl(var(--primary));
   }
   .hero-story, .hero-stage, .marketing-canvas,
   .marketing-balance, .evidence-stage, .evidence-plane,

@@ -92,14 +92,14 @@ const MarketingHome = () => (
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <Link
               to="/quote"
-              className="btn-glow inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-[14px] font-medium text-primary-foreground transition-transform duration-150 hover:-translate-y-px"
+              className="btn-glow inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-[14px] font-medium text-primary-foreground"
             >
               Get a quote
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
               to="/services"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/[0.1] px-5 py-3 text-[14px] text-foreground/90 transition-colors duration-150 hover:border-white/20"
+              className="inline-flex items-center gap-2 rounded-full border border-white/[0.1] px-5 py-3 text-[14px] text-foreground/90 transition-colors duration-150 hover:border-white/20"
             >
               What we do
             </Link>
@@ -261,7 +261,7 @@ const MarketingHome = () => (
           <div className="rule-hairline mt-7" />
           <Link
             to="/quote"
-            className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-[13.5px] font-medium text-primary-foreground"
+            className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-4 py-3 text-[13.5px] font-medium text-primary-foreground"
           >
             Request a fixed quote
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -312,14 +312,14 @@ const MarketingHome = () => (
           <div className="mt-9 flex flex-wrap justify-center gap-3">
             <Link
               to="/quote"
-              className="btn-glow inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-[14px] font-medium text-primary-foreground"
+              className="btn-glow inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-[14px] font-medium text-primary-foreground"
             >
               Get a quote
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
               to="/about"
-              className="inline-flex items-center rounded-xl border border-white/[0.1] px-5 py-3 text-[14px] text-foreground/90 hover:border-white/20"
+              className="inline-flex items-center rounded-full border border-white/[0.1] px-5 py-3 text-[14px] text-foreground/90 hover:border-white/20"
             >
               About the firm
             </Link>

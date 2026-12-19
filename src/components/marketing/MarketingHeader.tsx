@@ -75,22 +75,22 @@ export const MarketingHeader = () => {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-2 md:flex">
+        <div className="hidden items-center gap-0.5 md:flex lg:gap-2">
           <LoginLink
             role="bookkeeper"
-            className="rounded-lg px-3 py-2 text-[12.5px] text-muted-foreground/75 transition-colors duration-150 hover:text-foreground"
+            className="whitespace-nowrap rounded-lg px-2 py-2 text-[12.5px] lg:px-3 text-muted-foreground/75 transition-colors duration-150 hover:text-foreground"
           >
             Bookkeeper login
           </LoginLink>
           <LoginLink
             role="client"
-            className="rounded-lg px-3.5 py-2 text-[13.5px] text-muted-foreground transition-colors duration-150 hover:text-foreground"
+            className="whitespace-nowrap rounded-lg px-2 py-2 text-[13.5px] text-muted-foreground lg:px-3.5 transition-colors duration-150 hover:text-foreground"
           >
             Client login
           </LoginLink>
           <Link
             to="/quote"
-            className="btn-glow inline-flex items-center rounded-xl bg-primary px-4 py-2.5 text-[13.5px] font-medium text-primary-foreground transition-transform duration-150 hover:-translate-y-px"
+            className="whitespace-nowrap btn-glow inline-flex items-center rounded-full bg-primary px-4 py-2.5 text-[13.5px] font-medium text-primary-foreground"
           >
             Get a quote
           </Link>
@@ -136,7 +136,7 @@ export const MarketingHeader = () => {
           </nav>
           <Link
             to="/quote"
-            className="mt-5 block rounded-xl bg-primary px-4 py-3 text-center text-[14px] font-medium text-primary-foreground"
+            className="mt-5 block rounded-full bg-primary px-4 py-3 text-center text-[14px] font-medium text-primary-foreground"
           >
             Get a quote
           </Link>
